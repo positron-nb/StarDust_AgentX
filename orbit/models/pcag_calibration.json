@@ -1,0 +1,44 @@
+{
+  "method": "bucketed Laplace + Wilson lower bound",
+  "z": 1.645,
+  "table": {
+    "fresh": [
+      183,
+      204
+    ],
+    "closing": [
+      77,
+      77
+    ],
+    "modification": [
+      101,
+      101
+    ],
+    "stable+oov": [
+      10,
+      11
+    ],
+    "stable": [
+      68,
+      73
+    ],
+    "closing_for": [
+      51,
+      51
+    ],
+    "modification+oov": [
+      1,
+      1
+    ],
+    "stable_after_period": [
+      0,
+      2
+    ]
+  },
+  "meta": {
+    "data": "dev.jsonl",
+    "requests": 300,
+    "moments": 891,
+    "counting": "first occurrence per (request, pattern)"
+  }
+}

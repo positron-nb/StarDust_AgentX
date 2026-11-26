@@ -1,0 +1,25 @@
+evidence pattern            correct/total   P(laplace)  Wilson LB
+  fresh                        183/204       0.893      0.857
+  modification                 101/101       0.990      0.974
+  closing                       77/77        0.987      0.966
+  stable                        68/73        0.920      0.866
+  closing_for                   51/51        0.981      0.950
+  stable+oov                    10/11        0.846      0.677
+  stable_after_period            0/2         0.250      0.000
+  modification+oov               1/1         0.667      0.270
+
+5-fold CV (held-out folds scored by the official evaluator):
+  threshold  score   wrong  coverage  risk    earliness
+  0.8         42.89     21  0.973    0.072   16.700%
+  0.85        42.73     17  0.890    0.064   14.220%
+  0.9         45.59      0  0.753    0.000   9.530%
+  0.93        45.59      0  0.753    0.000   9.530%
+  0.95        44.02      0  0.593    0.000   6.930%
+  0.96        42.61      0  0.373    0.000   4.570%
+  0.97        39.87      0  0.000    0.000   0.000%
+  0.98        39.87      0  0.000    0.000   0.000%
+  0.99        39.87      0  0.000    0.000   0.000%
+
+calibration methods (held-out): {"binned": {"brier": 0.04931, "ece": 0.01374}, "binned_lower_bound": {"brier": 0.05394, "ece": 0.05546}, "platt": {"brier": 0.05088, "ece": 0.02101}, "platt_isotonic": {"brier": 0.04391, "ece": 0.0389}, "n_moments": 520, "base_rate_correct": 0.9442}
+
+wrote C:\Users\raiab\techfest\AgentX\orbit\models\pcag_calibration.json and C:\Users\raiab\techfest\AgentX\reports\calibration_cv.json

@@ -1,0 +1,5 @@
+# ORBIT's agent, evaluator bridge, demo server and tests use the Python standard library only
+# (Python >= 3.9), matching the starter kit's "nothing to install".
+#
+# Optional, for running the test suite with pytest instead of unittest:
+pytest>=7

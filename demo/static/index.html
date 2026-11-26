@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT Commerce · live</title>
+<style>
+:root{
+  --bg:#f6f7f9;--panel:#fff;--ink:#16181d;--muted:#5d6472;--line:#e3e6eb;--accent:#2f5bea;
+  --ok:#137a4b;--okbg:#e5f5ec;--warn:#9a5b00;--warnbg:#fff3dc;--bad:#b42318;--badbg:#fde8e7;--chip:#eef1f6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1115;--panel:#171a21;--ink:#e8eaef;--muted:#9aa3b2;--line:#272c36;--accent:#7c9bff;
+  --ok:#5fd39a;--okbg:#12301f;--warn:#f2b35b;--warnbg:#3a2a10;--bad:#ff8a80;--badbg:#3b1514;--chip:#222733;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:17px;margin:0;letter-spacing:.2px}
+header .sub{color:var(--muted);font-size:12.5px}
+.backend{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--chip)}
+.backend.live{background:var(--okbg);color:var(--ok)}
+main{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr) minmax(300px,1fr);gap:14px;padding:14px 20px;max-width:1500px;margin:0 auto}
+@media (max-width:1100px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;min-width:0}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+textarea{width:100%;min-height:62px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:9px;background:transparent;color:var(--ink);font:inherit}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--chip);cursor:pointer;border:1px solid transparent}
+.chip:hover{border-color:var(--accent)}
+.words{margin-top:12px;font-size:16px;line-height:2;word-wrap:break-word}
+.w{padding:2px 4px;border-radius:5px;margin-right:2px;color:var(--muted)}
+.w.seen{color:var(--ink)}
+.w.cur{background:var(--chip);outline:1px solid var(--accent)}
+.w.corr{text-decoration:underline wavy var(--bad)}
+.w.commit{background:var(--okbg);color:var(--ok);font-weight:600}
+.w.future{opacity:.35}
+.gate{display:flex;align-items:center;gap:14px}
+.badge{font-weight:700;font-size:22px;padding:6px 16px;border-radius:9px;letter-spacing:.06em}
+.badge.wait{background:var(--warnbg);color:var(--warn)}
+.badge.commit{background:var(--okbg);color:var(--ok)}
+.meter{height:8px;border-radius:6px;background:var(--chip);position:relative;overflow:visible;margin:6px 0 2px}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--accent)}
+.meter .thr{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad)}
+.small{font-size:12px;color:var(--muted)}
+.reasons{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.bar{height:6px;background:var(--chip);border-radius:4px;min-width:50px}
+.bar>i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.st{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--chip)}
+.st.explicit{background:var(--okbg);color:var(--ok)}
+.st.inferred{background:var(--warnbg);color:var(--warn)}
+.st.corrected{background:var(--badbg);color:var(--bad)}
+.ledger{font-family:var(--mono);font-size:12px;max-height:150px;overflow:auto}
+.ledger div{padding:2px 0;border-bottom:1px dashed var(--line)}
+.old{text-decoration:line-through;color:var(--bad)}
+.k-correction{color:var(--bad);font-weight:600}.k-late{color:var(--warn);font-weight:600}
+.cand{display:grid;grid-template-columns:62px 1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px;align-items:center}
+.cand.lead{font-weight:600}
+.cand .id{font-family:var(--mono);color:var(--muted)}
+.evt{font-size:12px;border-left:3px solid var(--accent);padding:4px 8px;margin:5px 0;background:var(--chip);border-radius:0 6px 6px 0}
+.evt.inval{border-color:var(--bad)}
+.evt code{font-family:var(--mono);font-size:11.5px}
+.final{border:1px solid var(--ok);background:var(--okbg);border-radius:8px;padding:10px;margin-top:8px}
+.final.bad{border-color:var(--bad);background:var(--badbg)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:42px;margin-top:6px}
+.spark i{flex:1;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}
+.spark i.u{background:var(--ok);opacity:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
+.kv b{color:var(--muted);font-weight:500}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 24px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>ORBIT Commerce</h1><div class="sub">Online Retrieval with Belief-Informed Intent Tracking · Predict early, search intelligently, commit conservatively</div></div>
+  <span id="backend" class="backend">backend…</span>
+</header>
+<main>
+  <div class="col">
+    <section class="panel">
+      <h2>Shopper types</h2>
+      <textarea id="text">black Pacevo running shoes size nine under four thousand please</textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="play">▶ Play</button>
+        <button id="step">Next word</button>
+        <button id="reset">Reset</button>
+        <label class="small">speed <input id="speed" type="range" min="150" max="1500" value="650"></label>
+      </div>
+      <div class="chips" id="examples"></div>
+      <div class="words" id="words"></div>
+    </section>
+    <section class="panel">
+      <h2>Commit gate (PCAG)</h2>
+      <div class="gate"><span id="badge" class="badge wait">WAIT</span>
+        <div style="flex:1">
+          <div class="small">evidence pattern <b id="bucket">–</b> · dev evidence <span id="evid">–</span></div>
+          <div class="meter"><div class="fill" id="lbfill" style="width:0"></div><div class="thr" id="thr"></div></div>
+          <div class="small">calibrated P(correct) <b id="prob">–</b> · lower bound <b id="lb">–</b> · threshold <b id="thrv">–</b></div>
+        </div></div>
+      <ul class="reasons" id="reasons"></ul>
+      <div class="small" style="margin-top:8px">candidates per word (green = one candidate left)</div>
+      <div class="spark" id="spark"></div>
+      <div id="commitline" class="small" style="margin-top:6px"></div>
+      <div id="final"></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="panel">
+      <h2>Predicted intent</h2>
+      <table><thead><tr><th>slot</th><th>value</th><th>confidence</th><th>status</th></tr></thead><tbody id="intent"></tbody></table>
+      <div class="small" id="pending" style="margin-top:6px"></div>
+      <div class="small" id="excl"></div>
+    </section>
+    <section class="panel">
+      <h2>Intent ledger</h2>
+      <div class="ledger" id="ledger"><span class="small">changes appear here</span></div>
+    </section>
+    <section class="panel">
+      <h2>What the shopper may say next</h2>
+      <div id="hyp" class="small">–</div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="panel">
+      <h2>Searches <span id="scount" class="small"></span></h2>
+      <div id="pool" class="small"></div>
+      <div id="events"></div>
+    </section>
+    <section class="panel">
+      <h2>Candidates <span id="ccount" class="small"></span></h2>
+      <div id="cands"><span class="small">no candidate pool yet</span></div>
+    </section>
+  </div>
+</main>
+<footer>Every value on this page comes from the running agent and the catalogue. Searches are counted by the official evaluator's <code>Tools</code>.</footer>
+<script>
+const $ = id => document.getElementById(id);
+let session = null, words = [], pos = 0, timer = null, steps = [], info = null, corrWords = new Set();
+const fmt = v => v === null || v === undefined ? '–' : v;
+async function api(path, body){ const r = await fetch(path, {method: body ? 'POST' : 'GET', headers:{'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined}); return r.json(); }
+
+async function init(){
+  info = await api('/api/info');
+  $('backend').textContent = info.backend;
+  if (info.rezolve_live) $('backend').classList.add('live');
+  $('examples').innerHTML = info.examples.map((e,i)=>`<span class="chip" data-i="${i}">${e.label}</span>`).join('');
+  $('examples').onclick = ev => { const i = ev.target.dataset.i; if (i!==undefined){ $('text').value = info.examples[i].text; reset(); } };
+  reset();
+}
+function renderWords(){
+  const c = steps.length ? steps[steps.length-1].commit_word : null;
+  $('words').innerHTML = words.map((w,i)=>{
+    let cls = 'w ' + (i < pos ? 'seen' : 'future');
+    if (i === pos-1) cls += ' cur';
+    if (corrWords.has(i)) cls += ' corr';
+    if (c !== null && c === i) cls += ' commit';
+    return `<span class="${cls}" title="word ${i+1}">${w}</span>`;
+  }).join(' ');
+}
+async function reset(){
+  clearInterval(timer); timer = null; $('play').textContent = '▶ Play';
+  words = $('text').value.trim().split(/\s+/).filter(Boolean); pos = 0; steps = []; corrWords = new Set();
+  session = (await api('/api/start', {})).session;
+  ['intent','ledger','events','cands','reasons','spark','final','hyp','pending','excl','pool','commitline'].forEach(id=>$(id).innerHTML='');
+  $('ledger').innerHTML = '<span class="small">changes appear here</span>';
+  $('cands').innerHTML = '<span class="small">no candidate pool yet</span>';
+  $('badge').className='badge wait'; $('badge').textContent='WAIT';
+  ['bucket','evid','prob','lb','thrv'].forEach(id=>$(id).textContent='–'); $('lbfill').style.width='0';
+  $('scount').textContent=''; $('ccount').textContent='';
+  $('step').disabled = false; renderWords();
+}
+function bar(v){ return `<div class="bar"><i style="width:${Math.round(100*(v||0))}%"></i></div>`; }
+function render(s){
+  // intent
+  $('intent').innerHTML = Object.entries(s.intent).map(([k,v])=>{
+    let st = v.value===null ? '<span class="st">unknown</span>' : `<span class="st ${v.status}">${v.status}</span>`;
+    if (v.corrected) st += ' <span class="st corrected">corrected</span>';
+    if (!v.hard && v.value!==null) st += ' <span class="st">soft</span>';
+    const val = v.value===null && k==='category' && Object.keys(s.category_hypotheses).length ?
+      Object.entries(s.category_hypotheses).map(([c,p])=>`${c} ${(100*p).toFixed(0)}%`).join(' / ') : fmt(v.value);
+    return `<tr><td>${k}</td><td><b>${val}</b><div class="small">${v.evidence ? '“'+v.evidence+'”' : ''}</div></td><td>${v.value===null?'':bar(v.confidence)+'<span class="small">'+v.confidence.toFixed(2)+'</span>'}</td><td>${st}</td></tr>`;
+  }).join('');
+  $('pending').innerHTML = s.pending.length ? 'waiting on: ' + s.pending.map(p=>`<code>${p}</code>`).join(' ') : '';
+  $('excl').innerHTML = Object.keys(s.exclusions).length ? 'excluded: ' + Object.entries(s.exclusions).map(([k,v])=>`${k} ≠ ${v.join(', ')}`).join('; ') : '';
+  // ledger
+  if (s.ledger.length){
+    if ($('ledger').querySelector('.small')) $('ledger').innerHTML='';
+    s.ledger.forEach(e=>{
+      if (e.kind==='correction') corrWords.add(e.word_index);
+      const ch = e.old===null ? `<b>${e.new}</b>` : `<span class="old">${e.old}</span> → <b>${e.new}</b>`;
+      $('ledger').insertAdjacentHTML('beforeend', `<div>w${e.word_index+1} “${e.word}” <span class="k-${e.kind}">${e.kind}</span> ${e.slot}: ${ch}${e.invalidates?' <span class="k-correction">⟲ earlier reading invalidated</span>':''}</div>`);
+    });
+    $('ledger').scrollTop = 1e6;
+  }
+  // hypotheses for unstated slots
+  $('hyp').innerHTML = Object.entries(s.hypotheses).filter(([k,v])=>!v.stated && Object.keys(v.distribution).length)
+    .map(([k,v])=>`<div><b>${k}</b>: ${Object.entries(v.distribution).map(([x,p])=>`${x} ${(100*p).toFixed(0)}%`).join(' · ')}</div>`).join('') || '–';
+  // searches
+  $('scount').textContent = `${s.search_count} used · early budget ${s.search_budget}`;
+  s.new_searches.forEach(e=>{
+    $('events').insertAdjacentHTML('beforeend', `<div class="evt ${e.reason.includes('invalid')?'inval':''}">
+      <b>w${e.word_index+1}</b> ${e.reason}${e.cache_hit?' (cache hit, not counted)':''}<br>
+      <code>${e.backend}</code> query <code>${e.query}</code> filters <code>${JSON.stringify(e.filters)}</code><br>
+      → ${e.n_results} products${e.complete?' (complete pool)':' (may be truncated)'} · ${e.latency_ms.toFixed(1)} ms</div>`);
+  });
+  if (s.invalidated) $('events').insertAdjacentHTML('beforeend', `<div class="evt inval"><b>w${s.word_index+1}</b> correction made the pool stale → invalidated</div>`);
+  $('pool').innerHTML = s.pool ? `pool: ${s.pool.size} products for <code>${JSON.stringify(s.pool.filters)}</code>` : '';
+  // candidates
+  $('ccount').textContent = s.n_candidates===null ? '' : `${s.n_candidates} consistent with the words so far`;
+  if (s.n_candidates!==null){
+    $('cands').innerHTML = s.candidates.map((c,i)=>`<div class="cand ${i===0?'lead':''}"><span class="id">${c.product_id}</span><span>${c.title} · size ${c.size||'–'}</span><span>₹${c.price}</span></div>`).join('') +
+      (s.n_candidates>8 ? `<div class="small">+ ${s.n_candidates-8} more</div>` : '') || '<span class="small">none</span>';
+  }
+  // gate
+  const d = s.decision, committed = s.committed;
+  $('badge').className = 'badge ' + (committed ? 'commit' : 'wait');
+  $('badge').textContent = committed ? 'COMMIT' : 'WAIT';
+  $('bucket').textContent = d.bucket; $('evid').textContent = `${d.evidence[0]}/${d.evidence[1]} correct`;
+  $('prob').textContent = d.probability.toFixed(3); $('lb').textContent = d.lower_bound.toFixed(3); $('thrv').textContent = d.threshold;
+  $('lbfill').style.width = (100*d.lower_bound)+'%'; $('thr').style.left = (100*d.threshold)+'%';
+  $('reasons').innerHTML = committed ? `<li>committed <b>${committed}</b> at word ${s.commit_word+1} (“${words[s.commit_word]}”), ${words.length-s.commit_word-1} words before the end</li>` :
+    d.reasons.map(r=>`<li>${r}</li>`).join('');
+  $('spark').innerHTML = s.trajectory.map(p=>{ const n = p.n_candidates; const h = n===null?0: Math.min(42, 6+Math.log2(n+1)*7);
+    return `<i class="${p.unique?'u':''}" style="height:${h}px" title="w${p.word_index+1}: ${n===null?'no pool':n+' candidates'}"></i>`; }).join('');
+  $('commitline').textContent = `word ${s.word_index+1}/${words.length} · ${s.latency_ms} ms · stable for ${Math.max(s.stable_words,0)} word(s)`;
+}
+async function stepOnce(){
+  if (pos >= words.length){ return finish(); }
+  const s = await api('/api/observe', {session, word: words[pos]}); pos++; steps.push(s); render(s); renderWords();
+  if (pos >= words.length) await finish();
+}
+async function finish(){
+  clearInterval(timer); timer=null; $('play').textContent='▶ Play'; $('step').disabled = true;
+  if (!session) return;
+  const f = await api('/api/finish', {session}); session = null;
+  f.new_searches.forEach(e=>$('events').insertAdjacentHTML('beforeend', `<div class="evt"><b>finish</b> ${e.reason} · <code>${JSON.stringify(e.filters)}</code> → ${e.n_results}</div>`));
+  $('scount').textContent = `${f.searches} used in total`;
+  const r = f.report || {}; const checks = r.checks || {};
+  const rows = Object.entries(checks).map(([k,c])=>`<b>${k}</b><span>${c.ok?'✓':'✗'} wanted ${c.want}, product has ${fmt(c.got)}</span>`).join('');
+  const p = f.product;
+  $('final').innerHTML = `<div class="final ${r.violations && r.violations.length?'bad':''}"><b>Final answer ${fmt(f.final)}</b>${p?` · ${p.title}, size ${p.size||'–'}, ₹${p.price}`:''}
+    <div class="small" style="margin:4px 0 6px">${r.note||''}${f.committed?` · early commit ${f.committed} at word ${f.commit_word+1}`:' · no early commit'}</div><div class="kv">${rows}</div></div>`;
+}
+$('play').onclick = ()=>{ if (timer){ clearInterval(timer); timer=null; $('play').textContent='▶ Play'; return; }
+  if (!session) { reset().then(()=>$('play').click()); return; }
+  $('play').textContent='❚❚ Pause'; timer = setInterval(stepOnce, +$('speed').value); };
+$('step').onclick = stepOnce; $('reset').onclick = reset;
+$('text').addEventListener('change', reset);
+init();
+</script>
+</body>
+</html>

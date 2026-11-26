@@ -1,0 +1,1836 @@
+{
+  "generated": "2026-11-23 19:10",
+  "config": {
+    "max_searches_per_request": 3,
+    "pool_k": 50,
+    "min_slots_for_search": 2,
+    "pool_filter_mode": "all",
+    "filter_min_confidence": 0.6,
+    "early_search": true,
+    "commit_enabled": true,
+    "commit_threshold": 0.92,
+    "use_lower_bound": true,
+    "wilson_z": 1.645,
+    "min_stable_words": 0,
+    "calibration_path": "C:\\Users\\raiab\\techfest\\AgentX\\orbit\\models\\pcag_calibration.json",
+    "rule_only_gate": false,
+    "naive_gate": false,
+    "pcag_evidence": true,
+    "enable_hinglish": true,
+    "enable_corrections": true,
+    "enable_fuzzy_brands": true,
+    "backend": "local"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "runs": {
+    "dev": {
+      "dataset": "dev",
+      "requests": 300,
+      "baseline": {
+        "score": 20.0,
+        "accuracy": 0.5267,
+        "searches": 1.533
+      },
+      "orbit": {
+        "score": 45.59,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_commit_rate": 0.7533,
+        "early_share": 0.0953,
+        "words_saved_mean": 1.37,
+        "oracle_share": 0.1629,
+        "commit_position_mean_share": 0.8734,
+        "searches_per_request": 1.067,
+        "wasted_searches_per_request": 0.067,
+        "latency_ms_per_word_mean": 0.153,
+        "latency_ms_per_word_p95": 0.678,
+        "wall_seconds": 0.81,
+        "filter_accuracy_last_word": {
+          "category": 1.0,
+          "colour": 1.0,
+          "size": 1.0,
+          "brand": 1.0,
+          "max_price": 1.0
+        }
+      },
+      "by_tag": {
+        "code_mixed": {
+          "n": 25,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.087,
+          "score": 45.06
+        },
+        "correction": {
+          "n": 55,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1323,
+          "score": 47.32
+        },
+        "late_constraint": {
+          "n": 50,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1041,
+          "score": 46.12
+        },
+        "plain": {
+          "n": 177,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0867,
+          "score": 45.2
+        }
+      },
+      "retrieval": {
+        "requests_with_early_search": 300,
+        "early_search_rate": 1.0,
+        "first_search_at_share_of_request_mean": 0.4296,
+        "early_pool_size_median": 10.0,
+        "early_pool_complete_rate": 0.9867,
+        "pool_invalidations_total": 16,
+        "cache_hits_total": 0,
+        "searches_per_request_distribution": {
+          "1": 280,
+          "2": 20
+        }
+      }
+    },
+    "challenge_a": {
+      "dataset": "challenge_a",
+      "requests": 200,
+      "baseline": {
+        "score": 13.33,
+        "accuracy": 0.355,
+        "searches": 1.435
+      },
+      "orbit": {
+        "score": 46.84,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_commit_rate": 0.855,
+        "early_share": 0.118,
+        "words_saved_mean": 1.975,
+        "oracle_share": null,
+        "commit_position_mean_share": 0.862,
+        "searches_per_request": 1.12,
+        "wasted_searches_per_request": 0.12,
+        "latency_ms_per_word_mean": 0.148,
+        "latency_ms_per_word_p95": 0.664,
+        "wall_seconds": 0.5,
+        "filter_accuracy_last_word": {
+          "category": 1.0,
+          "colour": 1.0,
+          "size": 1.0,
+          "brand": 1.0,
+          "max_price": 1.0
+        }
+      },
+      "by_tag": {
+        "code_mixed": {
+          "n": 86,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1259,
+          "score": 47.32
+        },
+        "correction": {
+          "n": 42,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1469,
+          "score": 48.15
+        },
+        "late_constraint": {
+          "n": 38,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1622,
+          "score": 49.57
+        },
+        "plain": {
+          "n": 77,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0933,
+          "score": 45.47
+        }
+      },
+      "retrieval": {
+        "requests_with_early_search": 199,
+        "early_search_rate": 0.995,
+        "first_search_at_share_of_request_mean": 0.4764,
+        "early_pool_size_median": 12,
+        "early_pool_complete_rate": 0.9347,
+        "pool_invalidations_total": 11,
+        "cache_hits_total": 0,
+        "searches_per_request_distribution": {
+          "1": 177,
+          "2": 22,
+          "3": 1
+        }
+      }
+    },
+    "challenge_b": {
+      "dataset": "challenge_b",
+      "requests": 200,
+      "baseline": {
+        "score": 13.82,
+        "accuracy": 0.365,
+        "searches": 1.39
+      },
+      "orbit": {
+        "score": 46.49,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_commit_rate": 0.805,
+        "early_share": 0.1116,
+        "words_saved_mean": 1.79,
+        "oracle_share": null,
+        "commit_position_mean_share": 0.8613,
+        "searches_per_request": 1.105,
+        "wasted_searches_per_request": 0.105,
+        "latency_ms_per_word_mean": 0.191,
+        "latency_ms_per_word_p95": 0.89,
+        "wall_seconds": 0.63,
+        "filter_accuracy_last_word": {
+          "category": 1.0,
+          "colour": 1.0,
+          "size": 1.0,
+          "brand": 1.0,
+          "max_price": 1.0
+        }
+      },
+      "by_tag": {
+        "code_mixed": {
+          "n": 105,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.116,
+          "score": 46.73
+        },
+        "correction": {
+          "n": 32,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1687,
+          "score": 49.62
+        },
+        "late_constraint": {
+          "n": 32,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1529,
+          "score": 48.93
+        },
+        "plain": {
+          "n": 68,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0879,
+          "score": 45.12
+        }
+      },
+      "retrieval": {
+        "requests_with_early_search": 200,
+        "early_search_rate": 1.0,
+        "first_search_at_share_of_request_mean": 0.4743,
+        "early_pool_size_median": 12.0,
+        "early_pool_complete_rate": 0.93,
+        "pool_invalidations_total": 7,
+        "cache_hits_total": 0,
+        "searches_per_request_distribution": {
+          "1": 179,
+          "2": 21
+        }
+      }
+    },
+    "challenge_c_final_holdout": {
+      "dataset": "challenge_c_final_holdout",
+      "requests": 300,
+      "baseline": {
+        "score": 12.93,
+        "accuracy": 0.35,
+        "searches": 1.533
+      },
+      "orbit": {
+        "score": 47.61,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "requests_with_wrong_commit": 0,
+        "early_commit_rate": 0.88,
+        "early_share": 0.1298,
+        "words_saved_mean": 2.09,
+        "oracle_share": null,
+        "commit_position_mean_share": 0.8525,
+        "searches_per_request": 1.09,
+        "wasted_searches_per_request": 0.09,
+        "latency_ms_per_word_mean": 0.205,
+        "latency_ms_per_word_p95": 0.892,
+        "wall_seconds": 1.02,
+        "filter_accuracy_last_word": {
+          "category": 1.0,
+          "colour": 1.0,
+          "size": 1.0,
+          "brand": 1.0,
+          "max_price": 1.0
+        }
+      },
+      "by_tag": {
+        "code_mixed": {
+          "n": 145,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1355,
+          "score": 47.91
+        },
+        "correction": {
+          "n": 63,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1821,
+          "score": 50.38
+        },
+        "late_constraint": {
+          "n": 50,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1622,
+          "score": 49.65
+        },
+        "plain": {
+          "n": 103,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1022,
+          "score": 46.04
+        }
+      },
+      "retrieval": {
+        "requests_with_early_search": 300,
+        "early_search_rate": 1.0,
+        "first_search_at_share_of_request_mean": 0.4851,
+        "early_pool_size_median": 10.0,
+        "early_pool_complete_rate": 0.9567,
+        "pool_invalidations_total": 14,
+        "cache_hits_total": 0,
+        "searches_per_request_distribution": {
+          "1": 274,
+          "2": 25,
+          "3": 1
+        }
+      }
+    }
+  },
+  "first_runs": {
+    "challenge_a_first_run": {
+      "score": 46.94,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "fix": "numbers swallowing a category ('fifteen hundred one piece dress')"
+    },
+    "challenge_b_holdout_first_run": {
+      "score": 45.79,
+      "accuracy": 0.995,
+      "wrong_commits": 1,
+      "fix": "'uh no more than 1000' read as a correction; corrections now count only if they replace a value; bare 'and' is no longer a late constraint"
+    },
+    "challenge_c_final_holdout_first_run": {
+      "score": 47.61,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "fix": "none from this set; later a demo trace showed half-spoken numbers ('under four ...') being applied as filters, so they are now held as pending (re-run reported above)"
+    }
+  },
+  "calibration_cv": {
+    "pattern_table": {
+      "fresh": {
+        "correct": 183,
+        "total": 204,
+        "p_laplace": 0.8932,
+        "wilson_lower": 0.8567
+      },
+      "modification": {
+        "correct": 101,
+        "total": 101,
+        "p_laplace": 0.9903,
+        "wilson_lower": 0.9739
+      },
+      "closing": {
+        "correct": 77,
+        "total": 77,
+        "p_laplace": 0.9873,
+        "wilson_lower": 0.966
+      },
+      "stable": {
+        "correct": 68,
+        "total": 73,
+        "p_laplace": 0.92,
+        "wilson_lower": 0.8659
+      },
+      "closing_for": {
+        "correct": 51,
+        "total": 51,
+        "p_laplace": 0.9811,
+        "wilson_lower": 0.9496
+      },
+      "stable+oov": {
+        "correct": 10,
+        "total": 11,
+        "p_laplace": 0.8462,
+        "wilson_lower": 0.6772
+      },
+      "stable_after_period": {
+        "correct": 0,
+        "total": 2,
+        "p_laplace": 0.25,
+        "wilson_lower": 0.0
+      },
+      "modification+oov": {
+        "correct": 1,
+        "total": 1,
+        "p_laplace": 0.6667,
+        "wilson_lower": 0.2698
+      }
+    },
+    "cross_validation_5fold": {
+      "0.8": {
+        "score": 42.887,
+        "accuracy": 1.0,
+        "wrong_commits": 21,
+        "early_share": 0.167,
+        "coverage": 0.9733,
+        "risk": 0.0719,
+        "searches": 1.067
+      },
+      "0.85": {
+        "score": 42.731,
+        "accuracy": 1.0,
+        "wrong_commits": 17,
+        "early_share": 0.1422,
+        "coverage": 0.89,
+        "risk": 0.0637,
+        "searches": 1.067
+      },
+      "0.9": {
+        "score": 45.587,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0953,
+        "coverage": 0.7533,
+        "risk": 0.0,
+        "searches": 1.067
+      },
+      "0.93": {
+        "score": 45.587,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0953,
+        "coverage": 0.7533,
+        "risk": 0.0,
+        "searches": 1.067
+      },
+      "0.95": {
+        "score": 44.022,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0693,
+        "coverage": 0.5933,
+        "risk": 0.0,
+        "searches": 1.067
+      },
+      "0.96": {
+        "score": 42.607,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0457,
+        "coverage": 0.3733,
+        "risk": 0.0,
+        "searches": 1.067
+      },
+      "0.97": {
+        "score": 39.867,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0,
+        "coverage": 0.0,
+        "risk": 0.0,
+        "searches": 1.067
+      },
+      "0.98": {
+        "score": 39.867,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0,
+        "coverage": 0.0,
+        "risk": 0.0,
+        "searches": 1.067
+      },
+      "0.99": {
+        "score": 39.867,
+        "accuracy": 1.0,
+        "wrong_commits": 0,
+        "early_share": 0.0,
+        "coverage": 0.0,
+        "risk": 0.0,
+        "searches": 1.067
+      }
+    },
+    "calibration_methods": {
+      "binned": {
+        "brier": 0.04931,
+        "ece": 0.01374
+      },
+      "binned_lower_bound": {
+        "brier": 0.05394,
+        "ece": 0.05546
+      },
+      "platt": {
+        "brier": 0.05088,
+        "ece": 0.02101
+      },
+      "platt_isotonic": {
+        "brier": 0.04391,
+        "ece": 0.0389
+      },
+      "n_moments": 520,
+      "base_rate_correct": 0.9442
+    }
+  },
+  "ablation": {
+    "variants": {
+      "dev": [
+        {
+          "variant": "A",
+          "description": "official baseline",
+          "score": 20.0,
+          "accuracy": 0.5267,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.533,
+          "wasted": 0.533,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.48,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 18.56
+            },
+            "correction": {
+              "accuracy": 0.4727,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 17.82
+            },
+            "late_constraint": {
+              "accuracy": 0.44,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 16.68
+            },
+            "plain": {
+              "accuracy": 0.5593,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 21.21
+            }
+          }
+        },
+        {
+          "variant": "B",
+          "description": "incremental rule parser (no corrections/Hindi), search at finish",
+          "score": 39.2,
+          "accuracy": 0.98,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.0,
+          "wasted": 0.0,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.76,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 30.4
+            },
+            "correction": {
+              "accuracy": 0.9818,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.27
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 40.0
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 40.0
+            }
+          }
+        },
+        {
+          "variant": "C",
+          "description": "B + early retrieval with local pool refinement",
+          "score": 39.07,
+          "accuracy": 0.98,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.76,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 30.24
+            },
+            "correction": {
+              "accuracy": 0.9818,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 38.65
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.88
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 40.0
+            }
+          }
+        },
+        {
+          "variant": "E",
+          "description": "full parser (correction ledger + Hindi) + early retrieval, no commits",
+          "score": 39.87,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.84
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.38
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.88
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 40.0
+            }
+          }
+        },
+        {
+          "variant": "F-naive",
+          "description": "E + commit as soon as one candidate remains (p = 1/|C|)",
+          "score": 42.89,
+          "accuracy": 1.0,
+          "wrong_commits": 21,
+          "early_share": 0.167,
+          "early_words": 2.193,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 1,
+              "early_share": 0.2294,
+              "score": 49.61
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 21,
+              "early_share": 0.0942,
+              "score": 6.85
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1067,
+              "score": 46.28
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1985,
+              "score": 51.91
+            }
+          }
+        },
+        {
+          "variant": "F-calib",
+          "description": "E + calibrated confidence without PCAG evidence (one pooled bucket)",
+          "score": 39.87,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.84
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.38
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.88
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 40.0
+            }
+          }
+        },
+        {
+          "variant": "G-rule",
+          "description": "E + PCAG evidence rules, no calibration",
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "early_words": 1.37,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.087,
+              "score": 45.06
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1323,
+              "score": 47.32
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1041,
+              "score": 46.12
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0867,
+              "score": 45.2
+            }
+          }
+        },
+        {
+          "variant": "G",
+          "description": "complete ORBIT (PCAG, calibrated Wilson lower bound >= 0.92)",
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "early_words": 1.37,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.087,
+              "score": 45.06
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1323,
+              "score": 47.32
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1041,
+              "score": 46.12
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0867,
+              "score": 45.2
+            }
+          }
+        },
+        {
+          "variant": "G-noCorr",
+          "description": "G without correction handling (last mention wins, no markers)",
+          "score": 44.8,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0823,
+          "early_words": 1.16,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0638,
+              "score": 43.67
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.061,
+              "score": 43.04
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1041,
+              "score": 46.12
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0867,
+              "score": 45.2
+            }
+          }
+        },
+        {
+          "variant": "G-noHindi",
+          "description": "G without Hindi-English normalisation",
+          "score": 44.49,
+          "accuracy": 0.98,
+          "wrong_commits": 0,
+          "early_share": 0.0904,
+          "early_words": 1.303,
+          "searches": 1.067,
+          "wasted": 0.067,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.76,
+              "wrong": 0,
+              "early_share": 0.0277,
+              "score": 31.9
+            },
+            "correction": {
+              "accuracy": 0.9818,
+              "wrong": 0,
+              "early_share": 0.1205,
+              "score": 45.88
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0943,
+              "score": 45.54
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0867,
+              "score": 45.2
+            }
+          }
+        },
+        {
+          "variant": "D",
+          "description": "C with Rezolve Semantic Product Search backend",
+          "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
+        }
+      ],
+      "challenge_a": [
+        {
+          "variant": "A",
+          "description": "official baseline",
+          "score": 13.33,
+          "accuracy": 0.355,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.435,
+          "wasted": 0.435,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.2326,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 8.42
+            },
+            "correction": {
+              "accuracy": 0.2619,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 9.76
+            },
+            "late_constraint": {
+              "accuracy": 0.3684,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 13.53
+            },
+            "plain": {
+              "accuracy": 0.4545,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 17.27
+            }
+          }
+        },
+        {
+          "variant": "B",
+          "description": "incremental rule parser (no corrections/Hindi), search at finish",
+          "score": 33.2,
+          "accuracy": 0.83,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.0,
+          "wasted": 0.0,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.6512,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 26.05
+            },
+            "correction": {
+              "accuracy": 0.7857,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 31.43
+            },
+            "late_constraint": {
+              "accuracy": 0.8158,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 32.63
+            },
+            "plain": {
+              "accuracy": 0.961,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 38.44
+            }
+          }
+        },
+        {
+          "variant": "C",
+          "description": "B + early retrieval with local pool refinement",
+          "score": 32.97,
+          "accuracy": 0.83,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.115,
+          "wasted": 0.115,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.6512,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 25.84
+            },
+            "correction": {
+              "accuracy": 0.7857,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 30.86
+            },
+            "late_constraint": {
+              "accuracy": 0.8158,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 32.42
+            },
+            "plain": {
+              "accuracy": 0.961,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 38.31
+            }
+          }
+        },
+        {
+          "variant": "E",
+          "description": "full parser (correction ledger + Hindi) + early retrieval, no commits",
+          "score": 39.76,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.12,
+          "wasted": 0.12,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.77
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.33
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.84
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.87
+            }
+          }
+        },
+        {
+          "variant": "F-naive",
+          "description": "E + commit as soon as one candidate remains (p = 1/|C|)",
+          "score": 47.92,
+          "accuracy": 1.0,
+          "wrong_commits": 9,
+          "early_share": 0.211,
+          "early_words": 3.375,
+          "searches": 1.12,
+          "wasted": 0.12,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 6,
+              "early_share": 0.2064,
+              "score": 45.17
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 9,
+              "early_share": 0.1347,
+              "score": 25.99
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.2494,
+              "score": 54.8
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.2235,
+              "score": 53.28
+            }
+          }
+        },
+        {
+          "variant": "F-calib",
+          "description": "E + calibrated confidence without PCAG evidence (one pooled bucket)",
+          "score": 39.76,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.12,
+          "wasted": 0.12,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.77
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.33
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.84
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.87
+            }
+          }
+        },
+        {
+          "variant": "G-rule",
+          "description": "E + PCAG evidence rules, no calibration",
+          "score": 46.84,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.118,
+          "early_words": 1.975,
+          "searches": 1.12,
+          "wasted": 0.12,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1259,
+              "score": 47.32
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1469,
+              "score": 48.15
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1622,
+              "score": 49.57
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0933,
+              "score": 45.47
+            }
+          }
+        },
+        {
+          "variant": "G",
+          "description": "complete ORBIT (PCAG, calibrated Wilson lower bound >= 0.92)",
+          "score": 46.84,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.118,
+          "early_words": 1.975,
+          "searches": 1.12,
+          "wasted": 0.12,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1259,
+              "score": 47.32
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1469,
+              "score": 48.15
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1622,
+              "score": 49.57
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0933,
+              "score": 45.47
+            }
+          }
+        },
+        {
+          "variant": "G-noCorr",
+          "description": "G without correction handling (last mention wins, no markers)",
+          "score": 45.27,
+          "accuracy": 1.0,
+          "wrong_commits": 1,
+          "early_share": 0.1001,
+          "early_words": 1.62,
+          "searches": 1.12,
+          "wasted": 0.12,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 1,
+              "early_share": 0.1065,
+              "score": 44.99
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 1,
+              "early_share": 0.0617,
+              "score": 40.66
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1622,
+              "score": 49.57
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0933,
+              "score": 45.47
+            }
+          }
+        },
+        {
+          "variant": "G-noHindi",
+          "description": "G without Hindi-English normalisation",
+          "score": 38.14,
+          "accuracy": 0.83,
+          "wrong_commits": 0,
+          "early_share": 0.0862,
+          "early_words": 1.465,
+          "searches": 1.115,
+          "wasted": 0.115,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.6512,
+              "wrong": 0,
+              "early_share": 0.0611,
+              "score": 29.51
+            },
+            "correction": {
+              "accuracy": 0.7857,
+              "wrong": 0,
+              "early_share": 0.1168,
+              "score": 37.86
+            },
+            "late_constraint": {
+              "accuracy": 0.8158,
+              "wrong": 0,
+              "early_share": 0.0991,
+              "score": 38.37
+            },
+            "plain": {
+              "accuracy": 0.961,
+              "wrong": 0,
+              "early_share": 0.083,
+              "score": 43.29
+            }
+          }
+        },
+        {
+          "variant": "D",
+          "description": "C with Rezolve Semantic Product Search backend",
+          "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
+        }
+      ],
+      "challenge_b_holdout": [
+        {
+          "variant": "A",
+          "description": "official baseline",
+          "score": 13.82,
+          "accuracy": 0.365,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.39,
+          "wasted": 0.39,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.3524,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 13.41
+            },
+            "correction": {
+              "accuracy": 0.4688,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 17.5
+            },
+            "late_constraint": {
+              "accuracy": 0.3125,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 11.25
+            },
+            "plain": {
+              "accuracy": 0.3676,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 14.03
+            }
+          }
+        },
+        {
+          "variant": "B",
+          "description": "incremental rule parser (no corrections/Hindi), search at finish",
+          "score": 31.6,
+          "accuracy": 0.79,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.0,
+          "wasted": 0.0,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.6476,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 25.9
+            },
+            "correction": {
+              "accuracy": 0.8438,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 33.75
+            },
+            "late_constraint": {
+              "accuracy": 0.7812,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 31.25
+            },
+            "plain": {
+              "accuracy": 0.9412,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 37.65
+            }
+          }
+        },
+        {
+          "variant": "C",
+          "description": "B + early retrieval with local pool refinement",
+          "score": 31.22,
+          "accuracy": 0.785,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.09,
+          "wasted": 0.09,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.6476,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 25.71
+            },
+            "correction": {
+              "accuracy": 0.8438,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 33.5
+            },
+            "late_constraint": {
+              "accuracy": 0.75,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 29.75
+            },
+            "plain": {
+              "accuracy": 0.9412,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 37.5
+            }
+          }
+        },
+        {
+          "variant": "E",
+          "description": "full parser (correction ledger + Hindi) + early retrieval, no commits",
+          "score": 39.79,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.105,
+          "wasted": 0.105,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.77
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.5
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.75
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.85
+            }
+          }
+        },
+        {
+          "variant": "F-naive",
+          "description": "E + commit as soon as one candidate remains (p = 1/|C|)",
+          "score": 47.09,
+          "accuracy": 1.0,
+          "wrong_commits": 9,
+          "early_share": 0.1967,
+          "early_words": 3.015,
+          "searches": 1.105,
+          "wasted": 0.105,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 5,
+              "early_share": 0.2,
+              "score": 47.01
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 9,
+              "early_share": 0.1224,
+              "score": 18.72
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1949,
+              "score": 51.45
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.2144,
+              "score": 52.72
+            }
+          }
+        },
+        {
+          "variant": "F-calib",
+          "description": "E + calibrated confidence without PCAG evidence (one pooled bucket)",
+          "score": 39.79,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0,
+          "early_words": 0.0,
+          "searches": 1.105,
+          "wasted": 0.105,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.77
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.5
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.75
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0,
+              "score": 39.85
+            }
+          }
+        },
+        {
+          "variant": "G-rule",
+          "description": "E + PCAG evidence rules, no calibration",
+          "score": 46.49,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1116,
+          "early_words": 1.79,
+          "searches": 1.105,
+          "wasted": 0.105,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.116,
+              "score": 46.73
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1687,
+              "score": 49.62
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1529,
+              "score": 48.93
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0879,
+              "score": 45.12
+            }
+          }
+        },
+        {
+          "variant": "G",
+          "description": "complete ORBIT (PCAG, calibrated Wilson lower bound >= 0.92)",
+          "score": 46.49,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.1116,
+          "early_words": 1.79,
+          "searches": 1.105,
+          "wasted": 0.105,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.116,
+              "score": 46.73
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1687,
+              "score": 49.62
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1529,
+              "score": 48.93
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0879,
+              "score": 45.12
+            }
+          }
+        },
+        {
+          "variant": "G-noCorr",
+          "description": "G without correction handling (last mention wins, no markers)",
+          "score": 44.95,
+          "accuracy": 1.0,
+          "wrong_commits": 1,
+          "early_share": 0.0943,
+          "early_words": 1.485,
+          "searches": 1.105,
+          "wasted": 0.105,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 1.0,
+              "wrong": 1,
+              "early_share": 0.0943,
+              "score": 44.48
+            },
+            "correction": {
+              "accuracy": 1.0,
+              "wrong": 1,
+              "early_share": 0.0602,
+              "score": 39.99
+            },
+            "late_constraint": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.1529,
+              "score": 48.93
+            },
+            "plain": {
+              "accuracy": 1.0,
+              "wrong": 0,
+              "early_share": 0.0879,
+              "score": 45.12
+            }
+          }
+        },
+        {
+          "variant": "G-noHindi",
+          "description": "G without Hindi-English normalisation",
+          "score": 35.55,
+          "accuracy": 0.785,
+          "wrong_commits": 0,
+          "early_share": 0.0721,
+          "early_words": 1.155,
+          "searches": 1.09,
+          "wasted": 0.09,
+          "by_tag": {
+            "code_mixed": {
+              "accuracy": 0.6476,
+              "wrong": 0,
+              "early_share": 0.052,
+              "score": 28.83
+            },
+            "correction": {
+              "accuracy": 0.8438,
+              "wrong": 0,
+              "early_share": 0.1055,
+              "score": 39.83
+            },
+            "late_constraint": {
+              "accuracy": 0.75,
+              "wrong": 0,
+              "early_share": 0.088,
+              "score": 35.03
+            },
+            "plain": {
+              "accuracy": 0.9412,
+              "wrong": 0,
+              "early_share": 0.0805,
+              "score": 42.33
+            }
+          }
+        },
+        {
+          "variant": "D",
+          "description": "C with Rezolve Semantic Product Search backend",
+          "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
+        }
+      ]
+    },
+    "sweeps_dev": {
+      "max_searches_per_request": [
+        {
+          "value": 1,
+          "score": 45.21,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0891,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 2,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 3,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 5,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        }
+      ],
+      "pool_k": [
+        {
+          "value": 10,
+          "score": 44.03,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.093,
+          "searches": 1.773,
+          "wasted": 0.773
+        },
+        {
+          "value": 20,
+          "score": 45.1,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.31,
+          "wasted": 0.31
+        },
+        {
+          "value": 50,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 100,
+          "score": 45.61,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.053,
+          "wasted": 0.053
+        }
+      ],
+      "min_slots_for_search": [
+        {
+          "value": 1,
+          "score": 45.3,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.21,
+          "wasted": 0.21
+        },
+        {
+          "value": 2,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 3,
+          "score": 45.57,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.073,
+          "wasted": 0.073
+        },
+        {
+          "value": 4,
+          "score": 45.07,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0873,
+          "searches": 1.083,
+          "wasted": 0.083
+        }
+      ],
+      "pool_filter_mode": [
+        {
+          "value": "all",
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": "category",
+          "score": 39.02,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0129,
+          "searches": 1.877,
+          "wasted": 0.877
+        }
+      ],
+      "min_stable_words": [
+        {
+          "value": 0,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 1,
+          "score": 44.45,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0764,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 2,
+          "score": 42.47,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0433,
+          "searches": 1.067,
+          "wasted": 0.067
+        }
+      ],
+      "filter_min_confidence": [
+        {
+          "value": 0.5,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 0.6,
+          "score": 45.59,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0953,
+          "searches": 1.067,
+          "wasted": 0.067
+        },
+        {
+          "value": 0.8,
+          "score": 45.44,
+          "accuracy": 1.0,
+          "wrong_commits": 0,
+          "early_share": 0.0929,
+          "searches": 1.067,
+          "wasted": 0.067
+        }
+      ]
+    }
+  }
+}

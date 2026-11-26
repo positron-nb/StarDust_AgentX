@@ -1,0 +1,155 @@
+{
+  "pattern_table": {
+    "fresh": {
+      "correct": 183,
+      "total": 204,
+      "p_laplace": 0.8932,
+      "wilson_lower": 0.8567
+    },
+    "modification": {
+      "correct": 101,
+      "total": 101,
+      "p_laplace": 0.9903,
+      "wilson_lower": 0.9739
+    },
+    "closing": {
+      "correct": 77,
+      "total": 77,
+      "p_laplace": 0.9873,
+      "wilson_lower": 0.966
+    },
+    "stable": {
+      "correct": 68,
+      "total": 73,
+      "p_laplace": 0.92,
+      "wilson_lower": 0.8659
+    },
+    "closing_for": {
+      "correct": 51,
+      "total": 51,
+      "p_laplace": 0.9811,
+      "wilson_lower": 0.9496
+    },
+    "stable+oov": {
+      "correct": 10,
+      "total": 11,
+      "p_laplace": 0.8462,
+      "wilson_lower": 0.6772
+    },
+    "stable_after_period": {
+      "correct": 0,
+      "total": 2,
+      "p_laplace": 0.25,
+      "wilson_lower": 0.0
+    },
+    "modification+oov": {
+      "correct": 1,
+      "total": 1,
+      "p_laplace": 0.6667,
+      "wilson_lower": 0.2698
+    }
+  },
+  "cross_validation_5fold": {
+    "0.8": {
+      "score": 42.887,
+      "accuracy": 1.0,
+      "wrong_commits": 21,
+      "early_share": 0.167,
+      "coverage": 0.9733,
+      "risk": 0.0719,
+      "searches": 1.067
+    },
+    "0.85": {
+      "score": 42.731,
+      "accuracy": 1.0,
+      "wrong_commits": 17,
+      "early_share": 0.1422,
+      "coverage": 0.89,
+      "risk": 0.0637,
+      "searches": 1.067
+    },
+    "0.9": {
+      "score": 45.587,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0953,
+      "coverage": 0.7533,
+      "risk": 0.0,
+      "searches": 1.067
+    },
+    "0.93": {
+      "score": 45.587,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0953,
+      "coverage": 0.7533,
+      "risk": 0.0,
+      "searches": 1.067
+    },
+    "0.95": {
+      "score": 44.022,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0693,
+      "coverage": 0.5933,
+      "risk": 0.0,
+      "searches": 1.067
+    },
+    "0.96": {
+      "score": 42.607,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0457,
+      "coverage": 0.3733,
+      "risk": 0.0,
+      "searches": 1.067
+    },
+    "0.97": {
+      "score": 39.867,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0,
+      "coverage": 0.0,
+      "risk": 0.0,
+      "searches": 1.067
+    },
+    "0.98": {
+      "score": 39.867,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0,
+      "coverage": 0.0,
+      "risk": 0.0,
+      "searches": 1.067
+    },
+    "0.99": {
+      "score": 39.867,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_share": 0.0,
+      "coverage": 0.0,
+      "risk": 0.0,
+      "searches": 1.067
+    }
+  },
+  "calibration_methods": {
+    "binned": {
+      "brier": 0.04931,
+      "ece": 0.01374
+    },
+    "binned_lower_bound": {
+      "brier": 0.05394,
+      "ece": 0.05546
+    },
+    "platt": {
+      "brier": 0.05088,
+      "ece": 0.02101
+    },
+    "platt_isotonic": {
+      "brier": 0.04391,
+      "ece": 0.0389
+    },
+    "n_moments": 520,
+    "base_rate_correct": 0.9442
+  }
+}
