@@ -17,7 +17,7 @@
 | List of Rezolve Labs capabilities used | [03 Rezolve Labs Capabilities Used](https://docs.google.com/document/d/1DMVqM3DAt6t1zlCN1hzZgweWiHdAgpntMDAwqOeDEl0/edit) |
 | Outputs on the public dev set | [04 Dev Set Outputs](https://drive.google.com/drive/folders/1Zs9oyVPjqmxA3JvkQHphbwdeZEt5pfL-) (official per-request log, evaluator output, benchmark report, results.json) |
 | Source code | [05 ORBIT Commerce source code.zip](https://drive.google.com/file/d/1CE6zJeMr7aMUDSQ3JF4KWo9RYTTdQ1tc/view) |
-| Code repository link | to be added |
+| Code repository link | [github.com/positron-nb/StarDust_AgentX](https://github.com/positron-nb/StarDust_AgentX) |
 | 3-minute demo video | to be added |
 
 ## Results on the public dev set
