@@ -167,7 +167,8 @@ def write_markdown(out: dict, path: Path) -> None:
         L.append("| variant | description | score | accuracy | wrong | earliness | searches |\n|---|---|---|---|---|---|---|")
         for r in ab["variants"]["dev"]:
             if "score" in r:
-                L.append(f"| {r['variant']} | {r['description']} | {r['score']} | {r['accuracy']} | {r['wrong_commits']} | "
+                desc = r["description"].replace("|", "\\|")
+                L.append(f"| {r['variant']} | {desc} | {r['score']} | {r['accuracy']} | {r['wrong_commits']} | "
                          f"{r['early_share']} | {r['searches']} |")
             else:
                 L.append(f"| {r['variant']} | {r['description']} | – | – | – | – | {r['status']} |")

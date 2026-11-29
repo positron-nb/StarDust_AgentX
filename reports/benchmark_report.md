@@ -99,7 +99,7 @@ Because challenge_b informed a fix, it is no longer a holdout; challenge_c was c
 | B | incremental rule parser (no corrections/Hindi), search at finish | 39.2 | 0.98 | 0 | 0.0 | 1.0 |
 | C | B + early retrieval with local pool refinement | 39.07 | 0.98 | 0 | 0.0 | 1.067 |
 | E | full parser (correction ledger + Hindi) + early retrieval, no commits | 39.87 | 1.0 | 0 | 0.0 | 1.067 |
-| F-naive | E + commit as soon as one candidate remains (p = 1/|C|) | 42.89 | 1.0 | 21 | 0.167 | 1.067 |
+| F-naive | E + commit as soon as one candidate remains (p = 1/\|C\|) | 42.89 | 1.0 | 21 | 0.167 | 1.067 |
 | F-calib | E + calibrated confidence without PCAG evidence (one pooled bucket) | 39.87 | 1.0 | 0 | 0.0 | 1.067 |
 | G-rule | E + PCAG evidence rules, no calibration | 45.59 | 1.0 | 0 | 0.0953 | 1.067 |
 | G | complete ORBIT (PCAG, calibrated Wilson lower bound >= 0.92) | 45.59 | 1.0 | 0 | 0.0953 | 1.067 |
