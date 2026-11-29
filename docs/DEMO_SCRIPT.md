@@ -35,4 +35,13 @@ narrating), **Reset**, and example chips. You can also type any request.
 * Port busy: `python demo/server.py 8766`.
 * No network: the demo runs fully offline on the official local search. The header says so.
 * Terminal fallback: `python -m orbit.trace "your request"` prints the same decisions word by word.
-* Rezolve live: set `.env` (see `docs/REZOLVE_SETUP.md`); the header turns green and search events show the backend `rezolve`.
+
+## Voice demo (stretch goal)
+
+```bash
+python demo/voice_demo.py request.wav      # or --mic 6
+```
+
+It prints each recognised word with its timestamp, the moment ORBIT committed, and how many
+seconds before the shopper stopped speaking that was.
+

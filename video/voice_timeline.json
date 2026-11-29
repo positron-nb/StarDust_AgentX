@@ -1,0 +1,232 @@
+{
+  "transcript": "High, I want black Pacevo running shoes, size 9, under 4000, for my brother please.",
+  "timeline": [
+    {
+      "word": "High,",
+      "start": 0.0,
+      "end": 0.22,
+      "intent": {},
+      "candidates": null,
+      "pattern": "fresh+oov",
+      "p": 0.5,
+      "commit": null
+    },
+    {
+      "word": "I",
+      "start": 0.58,
+      "end": 0.76,
+      "intent": {},
+      "candidates": null,
+      "pattern": "fresh+oov",
+      "p": 0.5,
+      "commit": null
+    },
+    {
+      "word": "want",
+      "start": 0.76,
+      "end": 0.98,
+      "intent": {},
+      "candidates": null,
+      "pattern": "fresh+oov",
+      "p": 0.5,
+      "commit": null
+    },
+    {
+      "word": "black",
+      "start": 0.98,
+      "end": 1.3,
+      "intent": {
+        "colour": "black"
+      },
+      "candidates": null,
+      "pattern": "fresh",
+      "p": 0.893,
+      "commit": null
+    },
+    {
+      "word": "Pacevo",
+      "start": 1.3,
+      "end": 1.86,
+      "intent": {
+        "colour": "black",
+        "brand": "Pacevo"
+      },
+      "candidates": null,
+      "pattern": "fresh",
+      "p": 0.893,
+      "commit": null
+    },
+    {
+      "word": "running",
+      "start": 1.86,
+      "end": 2.18,
+      "intent": {
+        "colour": "black",
+        "brand": "Pacevo"
+      },
+      "candidates": null,
+      "pattern": "fresh+oov",
+      "p": 0.5,
+      "commit": null
+    },
+    {
+      "word": "shoes,",
+      "start": 2.18,
+      "end": 2.58,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "brand": "Pacevo"
+      },
+      "candidates": 4,
+      "pattern": "fresh",
+      "p": 0.893,
+      "commit": null
+    },
+    {
+      "word": "size",
+      "start": 3.18,
+      "end": 3.42,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "brand": "Pacevo"
+      },
+      "candidates": 4,
+      "pattern": "fresh",
+      "p": 0.893,
+      "commit": null
+    },
+    {
+      "word": "9,",
+      "start": 3.42,
+      "end": 3.8,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo"
+      },
+      "candidates": 1,
+      "pattern": "fresh",
+      "p": 0.893,
+      "commit": null
+    },
+    {
+      "word": "under",
+      "start": 4.34,
+      "end": 4.6,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo"
+      },
+      "candidates": 1,
+      "pattern": "stable",
+      "p": 0.92,
+      "commit": null
+    },
+    {
+      "word": "4000,",
+      "start": 4.6,
+      "end": 5.3,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo",
+        "max_price": 4000
+      },
+      "candidates": 1,
+      "pattern": "stable",
+      "p": 0.92,
+      "commit": null
+    },
+    {
+      "word": "for",
+      "start": 5.9,
+      "end": 6.04,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo",
+        "max_price": 4000
+      },
+      "candidates": 1,
+      "pattern": "closing_for",
+      "p": 0.981,
+      "commit": "P0063"
+    },
+    {
+      "word": "my",
+      "start": 6.04,
+      "end": 6.22,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo",
+        "max_price": 4000
+      },
+      "candidates": 1,
+      "pattern": "closing_for",
+      "p": 0.981,
+      "commit": null
+    },
+    {
+      "word": "brother",
+      "start": 6.22,
+      "end": 6.52,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo",
+        "max_price": 4000
+      },
+      "candidates": 1,
+      "pattern": "closing_for",
+      "p": 0.981,
+      "commit": null
+    },
+    {
+      "word": "please.",
+      "start": 6.52,
+      "end": 6.82,
+      "intent": {
+        "category": "running shoes",
+        "colour": "black",
+        "size": "9",
+        "brand": "Pacevo",
+        "max_price": 4000
+      },
+      "candidates": 1,
+      "pattern": "closing_for",
+      "p": 0.981,
+      "commit": null
+    }
+  ],
+  "final": "P0063",
+  "product": {
+    "product_id": "P0063",
+    "title": "Pacevo Drift Running Shoes, Black",
+    "brand": "Pacevo",
+    "category": "running shoes",
+    "colour": "black",
+    "size": "9",
+    "price": 3899,
+    "description": "Drift running shoes by Pacevo in black. Light, breathable upper for tempo days.",
+    "lexical_score": 4,
+    "rank_local": 2,
+    "fused_score": 0.0328,
+    "soft_score": 5.22
+  },
+  "searches": 1,
+  "commit_word": "for",
+  "commit_at_s": 6.04,
+  "speech_end_s": 6.82,
+  "seconds_before_end": 0.78,
+  "stt_seconds": 2.53
+}

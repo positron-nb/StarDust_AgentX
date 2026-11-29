@@ -7,7 +7,6 @@ Variants (each adds one component to the previous):
   A  official baseline (waits for the full request)
   B  incremental rule parser, no correction handling, no Hindi, search at finish only, no commits
   C  B + early retrieval (one pooled search, local refinement)
-  D  C with Rezolve Semantic Product Search as the backend -> requires live credentials (not run offline)
   E  full parser (correction-aware ledger, Hindi-English) + early retrieval, no commits
   F  E + calibrated confidence *without* PCAG evidence (one pooled bucket)  / naive uniqueness gate
   G  complete ORBIT: E + PCAG (prefix-stability evidence patterns + calibrated lower bound)
@@ -79,8 +78,6 @@ def run_variants(requests, calib_requests) -> list[dict]:
     ]:
         s, res, _ = evaluate_config(OrbitConfig(**kw), requests)
         out.append(row(name, desc, s, by_tag(res)))
-    out.append({"variant": "D", "description": "C with Rezolve Semantic Product Search backend",
-                "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"})
     return out
 
 

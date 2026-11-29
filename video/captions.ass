@@ -1,0 +1,69 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Segoe UI Semibold,46,&H00FFFFFF,&H00FFFFFF,&HB0101614,&HB0101614,0,0,0,0,100,100,0,0,3,12,0,2,180,180,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.80,Cap,,0,0,0,,ORBIT Commerce, by team StarDust.
+Dialogue: 0,0:00:02.82,0:00:06.07,Cap,,0,0,0,,A shopping agent that finds the right product before the shopper
+Dialogue: 0,0:00:06.09,0:00:09.00,Cap,,0,0,0,,finishes speaking, and never commits to the wrong one.
+Dialogue: 0,0:00:10.17,0:00:12.00,Cap,,0,0,0,,Guessing early is easy.
+Dialogue: 0,0:00:12.02,0:00:14.54,Cap,,0,0,0,,Knowing when a guess is safe is hard.
+Dialogue: 0,0:00:14.56,0:00:18.55,Cap,,0,0,0,,On the dev set, an agent that commits as soon as one product fits
+Dialogue: 0,0:00:18.57,0:00:22.60,Cap,,0,0,0,,makes 21 wrong commits, because shoppers correct themselves after
+Dialogue: 0,0:00:22.62,0:00:24.68,Cap,,0,0,0,,the product already looks certain.
+Dialogue: 0,0:00:24.70,0:00:27.92,Cap,,0,0,0,,And a wrong commit costs more than a correct answer earns.
+Dialogue: 0,0:00:29.09,0:00:32.66,Cap,,0,0,0,,ORBIT reads each word into a correction aware intent.
+Dialogue: 0,0:00:32.68,0:00:36.27,Cap,,0,0,0,,One early search fetches every product that could still match,
+Dialogue: 0,0:00:36.29,0:00:39.07,Cap,,0,0,0,,and later words narrow that pool locally.
+Dialogue: 0,0:00:39.09,0:00:42.33,Cap,,0,0,0,,A calibrated commit gate decides when the shopper has stopped
+Dialogue: 0,0:00:42.35,0:00:43.69,Cap,,0,0,0,,changing their mind,
+Dialogue: 0,0:00:43.71,0:00:47.22,Cap,,0,0,0,,and the full request is checked again before the answer is final.
+Dialogue: 0,0:00:48.39,0:00:50.14,Cap,,0,0,0,,This is the live dashboard.
+Dialogue: 0,0:00:50.16,0:00:52.47,Cap,,0,0,0,,Black, Pacevo, running shoes.
+Dialogue: 0,0:00:52.49,0:00:55.04,Cap,,0,0,0,,Now one search, counted by the official tools,
+Dialogue: 0,0:00:55.06,0:00:57.51,Cap,,0,0,0,,fetches the complete pool of four products.
+Dialogue: 0,0:00:58.68,0:01:01.98,Cap,,0,0,0,,Size nine leaves one candidate, with no new search.
+Dialogue: 0,0:01:02.00,0:01:05.43,Cap,,0,0,0,,The gate still waits. On our dev data, a product
+Dialogue: 0,0:01:05.45,0:01:09.04,Cap,,0,0,0,,that has only just become unique was wrong about one time in ten.
+Dialogue: 0,0:01:10.21,0:01:12.86,Cap,,0,0,0,,At the word for, the shopper is wrapping up.
+Dialogue: 0,0:01:12.88,0:01:16.13,Cap,,0,0,0,,That pattern was right 51 times out of 51,
+Dialogue: 0,0:01:16.15,0:01:18.32,Cap,,0,0,0,,so ORBIT commits two words early,
+Dialogue: 0,0:01:18.34,0:01:20.98,Cap,,0,0,0,,and the final check passes on every constraint.
+Dialogue: 0,0:01:22.15,0:01:26.60,Cap,,0,0,0,,Now a correction. Black Urbanyx hoodie, size M. No wait, grey.
+Dialogue: 0,0:01:26.62,0:01:30.03,Cap,,0,0,0,,The ledger records black to grey, the black pool is stale,
+Dialogue: 0,0:01:30.05,0:01:32.22,Cap,,0,0,0,,so it is dropped and a second search runs.
+Dialogue: 0,0:01:33.39,0:01:35.52,Cap,,0,0,0,,The budget makes the product unique.
+Dialogue: 0,0:01:35.54,0:01:37.99,Cap,,0,0,0,,The shopper has already corrected themselves,
+Dialogue: 0,0:01:38.01,0:01:40.28,Cap,,0,0,0,,so ORBIT commits three words early,
+Dialogue: 0,0:01:40.30,0:01:41.99,Cap,,0,0,0,,and the grey hoodie is verified.
+Dialogue: 0,0:01:43.16,0:01:47.71,Cap,,0,0,0,,Here the product is already unique at size XL, yet the gate waits.
+Dialogue: 0,0:01:47.73,0:01:51.06,Cap,,0,0,0,,Then the shopper says: sorry, I meant M size.
+Dialogue: 0,0:01:51.08,0:01:53.05,Cap,,0,0,0,,Committing at XL would have been wrong,
+Dialogue: 0,0:01:53.07,0:01:55.94,Cap,,0,0,0,,the mistake the naive agent made 21 times.
+Dialogue: 0,0:01:57.11,0:01:59.31,Cap,,0,0,0,,Hindi English requests work too.
+Dialogue: 0,0:01:59.33,0:02:02.33,Cap,,0,0,0,,Gulabi means pink, and the budget phrase means up
+Dialogue: 0,0:02:02.35,0:02:04.36,Cap,,0,0,0,,to three thousand five hundred rupees.
+Dialogue: 0,0:02:05.53,0:02:09.69,Cap,,0,0,0,,Hi, I want black Pacevo running shoes, size nine,
+Dialogue: 0,0:02:09.71,0:02:12.59,Cap,,0,0,0,,under four thousand, for my brother please.
+Dialogue: 0,0:02:13.76,0:02:14.87,Cap,,0,0,0,,That was speech.
+Dialogue: 0,0:02:14.89,0:02:18.45,Cap,,0,0,0,,Offline speech to text gives every word with its time,
+Dialogue: 0,0:02:18.47,0:02:22.71,Cap,,0,0,0,,and ORBIT committed the right product 0.78 seconds before the
+Dialogue: 0,0:02:22.73,0:02:23.97,Cap,,0,0,0,,shopper stopped speaking.
+Dialogue: 0,0:02:25.14,0:02:26.64,Cap,,0,0,0,,On the official evaluator,
+Dialogue: 0,0:02:26.66,0:02:30.45,Cap,,0,0,0,,ORBIT scores 45.6 against the baseline's 20,
+Dialogue: 0,0:02:30.47,0:02:33.81,Cap,,0,0,0,,with 100 percent accuracy, zero wrong commits,
+Dialogue: 0,0:02:33.83,0:02:36.88,Cap,,0,0,0,,and 1.07 searches per request.
+Dialogue: 0,0:02:36.90,0:02:39.47,Cap,,0,0,0,,Cross validation gives the same score,
+Dialogue: 0,0:02:39.49,0:02:44.39,Cap,,0,0,0,,and on 300 requests with unseen wording it scores 47.6,
+Dialogue: 0,0:02:44.41,0:02:46.27,Cap,,0,0,0,,again with zero wrong commits.
+Dialogue: 0,0:02:47.44,0:02:52.31,Cap,,0,0,0,,No paid API, no GPU, and a fraction of a millisecond per word.
+Dialogue: 0,0:02:52.33,0:02:54.63,Cap,,0,0,0,,ORBIT predicts early, searches once,
+Dialogue: 0,0:02:54.65,0:02:56.33,Cap,,0,0,0,,and commits only when it is safe.

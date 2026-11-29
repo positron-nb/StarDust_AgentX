@@ -1,7 +1,7 @@
 """ORBIT agent: the evaluator-facing pipeline.
 
     words ──► IncrementalParser ──► IntentLedger ──► SearchOrchestrator ──► HybridRanker
-                                                         │ (Rezolve / local, counted)
+                                                         │ (official search, counted)
                                                          ▼
                observe() ◄── CommitPolicy (PCAG) ◄── StabilityTracker
                finish()  ◄── FinalVerifier (full-request check)

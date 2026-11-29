@@ -1,0 +1,101 @@
+[
+ {
+  "id": "01_title",
+  "kind": "card",
+  "card": "title",
+  "say": "ORBIT Commerce, by team StarDust. A shopping agent that finds the right product before the shopper finishes speaking, and never commits to the wrong one."
+ },
+ {
+  "id": "02_problem",
+  "kind": "card",
+  "card": "problem",
+  "say": "Guessing early is easy. Knowing when a guess is safe is hard. On the dev set, an agent that commits as soon as one product fits makes 21 wrong commits, because shoppers correct themselves after the product already looks certain. And a wrong commit costs more than a correct answer earns."
+ },
+ {
+  "id": "03_pipeline",
+  "kind": "card",
+  "card": "pipeline",
+  "say": "ORBIT reads each word into a correction aware intent. One early search fetches every product that could still match, and later words narrow that pool locally. A calibrated commit gate decides when the shopper has stopped changing their mind, and the full request is checked again before the answer is final."
+ },
+ {
+  "id": "04_search",
+  "kind": "shot",
+  "label": "Live dashboard: plain request",
+  "request": "black Pacevo running shoes size nine under four thousand for my brother",
+  "upto": 4,
+  "say": "This is the live dashboard. Black, Pacevo, running shoes. Now one search, counted by the official tools, fetches the complete pool of four products."
+ },
+ {
+  "id": "05_unique_wait",
+  "kind": "shot",
+  "label": "One candidate left, but the gate waits",
+  "request": "black Pacevo running shoes size nine under four thousand for my brother",
+  "upto": 6,
+  "say": "Size nine leaves one candidate, with no new search. The gate still waits. On our dev data, a product that has only just become unique was wrong about one time in ten."
+ },
+ {
+  "id": "06_commit",
+  "kind": "shot",
+  "label": "Commit, then final verification",
+  "request": "black Pacevo running shoes size nine under four thousand for my brother",
+  "finish": true,
+  "say": "At the word for, the shopper is wrapping up. That pattern was right 51 times out of 51, so ORBIT commits two words early, and the final check passes on every constraint."
+ },
+ {
+  "id": "07_correction",
+  "kind": "shot",
+  "label": "Mid-request correction",
+  "request": "hey do you have any black Urbanyx hoodie size M, no wait, grey under 1100 for the gym",
+  "upto": 13,
+  "say": "Now a correction. Black Urbanyx hoodie, size M. No wait, grey. The ledger records black to grey, the black pool is stale, so it is dropped and a second search runs."
+ },
+ {
+  "id": "08_correction_commit",
+  "kind": "shot",
+  "label": "Commit after the correction",
+  "request": "hey do you have any black Urbanyx hoodie size M, no wait, grey under 1100 for the gym",
+  "finish": true,
+  "say": "The budget makes the product unique. The shopper has already corrected themselves, so ORBIT commits three words early, and the grey hoodie is verified."
+ },
+ {
+  "id": "09_end_correction",
+  "kind": "shot",
+  "label": "Unique, but the request may not be over",
+  "request": "I'm looking for yellow dress Mehrin brand size XL. sorry, I meant M size for office",
+  "upto": 9,
+  "say": "Here the product is already unique at size XL, yet the gate waits. Then the shopper says: sorry, I meant M size. Committing at XL would have been wrong, the mistake the naive agent made 21 times."
+ },
+ {
+  "id": "10_hinglish",
+  "kind": "shot",
+  "label": "Hindi-English request",
+  "request": "mujhe gulabi Mehrin dress XS saadhe teen hazaar tak chahiye please",
+  "finish": true,
+  "say": "Hindi English requests work too. Gulabi means pink, and the budget phrase means up to three thousand five hundred rupees."
+ },
+ {
+  "id": "11_shopper",
+  "kind": "card",
+  "card": "voice_listen",
+  "audio": "external",
+  "say": "Hi, I want black Pacevo running shoes, size nine, under four thousand, for my brother please."
+ },
+ {
+  "id": "12_voice",
+  "kind": "card",
+  "card": "voice_result",
+  "say": "That was speech. Offline speech to text gives every word with its time, and ORBIT committed the right product 0.78 seconds before the shopper stopped speaking."
+ },
+ {
+  "id": "13_results",
+  "kind": "card",
+  "card": "results",
+  "say": "On the official evaluator, ORBIT scores 45.6 against the baseline's 20, with 100 percent accuracy, zero wrong commits, and 1.07 searches per request. Cross validation gives the same score, and on 300 requests with unseen wording it scores 47.6, again with zero wrong commits."
+ },
+ {
+  "id": "14_close",
+  "kind": "card",
+  "card": "close",
+  "say": "No paid API, no GPU, and a fraction of a millisecond per word. ORBIT predicts early, searches once, and commits only when it is safe."
+ }
+]

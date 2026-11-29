@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23 19:10",
+  "generated": "2026-11-29 20:40",
   "config": {
     "max_searches_per_request": 3,
     "pool_k": 50,
@@ -46,9 +46,9 @@
         "commit_position_mean_share": 0.8734,
         "searches_per_request": 1.067,
         "wasted_searches_per_request": 0.067,
-        "latency_ms_per_word_mean": 0.153,
-        "latency_ms_per_word_p95": 0.678,
-        "wall_seconds": 0.81,
+        "latency_ms_per_word_mean": 0.142,
+        "latency_ms_per_word_p95": 0.631,
+        "wall_seconds": 0.64,
         "filter_accuracy_last_word": {
           "category": 1.0,
           "colour": 1.0,
@@ -121,9 +121,9 @@
         "commit_position_mean_share": 0.862,
         "searches_per_request": 1.12,
         "wasted_searches_per_request": 0.12,
-        "latency_ms_per_word_mean": 0.148,
-        "latency_ms_per_word_p95": 0.664,
-        "wall_seconds": 0.5,
+        "latency_ms_per_word_mean": 0.136,
+        "latency_ms_per_word_p95": 0.642,
+        "wall_seconds": 0.46,
         "filter_accuracy_last_word": {
           "category": 1.0,
           "colour": 1.0,
@@ -197,9 +197,9 @@
         "commit_position_mean_share": 0.8613,
         "searches_per_request": 1.105,
         "wasted_searches_per_request": 0.105,
-        "latency_ms_per_word_mean": 0.191,
-        "latency_ms_per_word_p95": 0.89,
-        "wall_seconds": 0.63,
+        "latency_ms_per_word_mean": 0.198,
+        "latency_ms_per_word_p95": 0.794,
+        "wall_seconds": 0.65,
         "filter_accuracy_last_word": {
           "category": 1.0,
           "colour": 1.0,
@@ -272,9 +272,9 @@
         "commit_position_mean_share": 0.8525,
         "searches_per_request": 1.09,
         "wasted_searches_per_request": 0.09,
-        "latency_ms_per_word_mean": 0.205,
-        "latency_ms_per_word_p95": 0.892,
-        "wall_seconds": 1.02,
+        "latency_ms_per_word_mean": 0.172,
+        "latency_ms_per_word_p95": 0.807,
+        "wall_seconds": 0.86,
         "filter_accuracy_last_word": {
           "category": 1.0,
           "colour": 1.0,
@@ -876,11 +876,6 @@
               "score": 45.2
             }
           }
-        },
-        {
-          "variant": "D",
-          "description": "C with Rezolve Semantic Product Search backend",
-          "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
         }
       ],
       "challenge_a": [
@@ -1253,11 +1248,6 @@
               "score": 43.29
             }
           }
-        },
-        {
-          "variant": "D",
-          "description": "C with Rezolve Semantic Product Search backend",
-          "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
         }
       ],
       "challenge_b_holdout": [
@@ -1630,11 +1620,6 @@
               "score": 42.33
             }
           }
-        },
-        {
-          "variant": "D",
-          "description": "C with Rezolve Semantic Product Search backend",
-          "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
         }
       ]
     },

@@ -1,16 +1,10 @@
-"""Search orchestration, ranking and the Rezolve adapter.
-
-The Rezolve tests use an in-memory fake transport. They check request construction, response
-validation, retries and search counting; they are NOT evidence of a live Rezolve integration.
-"""
-import json
+"""Search orchestration and ranking."""
 import unittest
 
 from helpers import evaluate, parse, run_agent
 from orbit.config import OrbitConfig
-from orbit.retrieval.backends import LocalBackend, RezolveBackend
+from orbit.retrieval.backends import LocalBackend
 from orbit.retrieval.hybrid_ranker import filter_candidates, rank, violations
-from orbit.retrieval.rezolve_client import RezolveClient, RezolveError, RezolveSettings
 from orbit.retrieval.search_orchestrator import SearchOrchestrator
 
 
@@ -73,70 +67,9 @@ class RankerTests(unittest.TestCase):
 
     def test_rrf_prefers_agreement(self):
         st = parse("black running shoes")
-        a = {"product_id": "A", "category": "running shoes", "colour": "black", "rank_local": 0, "rank_rezolve": 0, "price": 1}
-        b = {"product_id": "B", "category": "running shoes", "colour": "black", "rank_local": 1, "rank_rezolve": 5, "price": 1}
+        a = {"product_id": "A", "category": "running shoes", "colour": "black", "rank_local": 0, "rank_other": 0, "price": 1}
+        b = {"product_id": "B", "category": "running shoes", "colour": "black", "rank_local": 1, "rank_other": 5, "price": 1}
         self.assertEqual(rank([b, a], st)[0]["product_id"], "A")
-
-
-class FakeTransport:
-    """Returns scripted responses; records requests."""
-
-    def __init__(self, responses):
-        self.responses = list(responses)
-        self.requests = []
-
-    def __call__(self, method, url, headers, body, timeout):
-        self.requests.append((method, url, headers, json.loads(body) if body else None))
-        status, payload = self.responses.pop(0)
-        return status, json.dumps(payload).encode()
-
-
-class RezolveAdapterTests(unittest.TestCase):
-    def settings(self):
-        return RezolveSettings(api_key="test-key", knowledge_base_id="kb-1", max_retries=1, backoff_s=0)
-
-    def test_request_shape_and_filter_mapping(self):
-        t = FakeTransport([(200, {"data": {"results": [{"id": "P0063"}], "hitCount": 1, "hasMore": False}})])
-        c = RezolveClient(self.settings(), transport=t)
-        r = c.search("black running shoes", {"category": "running shoes", "max_price": 4000}, limit=5)
-        method, url, headers, body = t.requests[0]
-        self.assertEqual(method, "POST")
-        self.assertTrue(url.endswith("/product-discovery/search"))
-        self.assertEqual(headers["X-API-KEY"], "test-key")
-        self.assertEqual(body["filters"], {"category": "running shoes", "price_lte": 4000})
-        self.assertEqual(body["knowledgeBaseId"], "kb-1")
-        self.assertEqual(r.ids, ["P0063"])
-        self.assertFalse(r.has_more)
-
-    def test_retry_then_success(self):
-        t = FakeTransport([(503, {}), (200, {"results": [{"product_id": "P0001"}]})])
-        c = RezolveClient(self.settings(), transport=t)
-        self.assertEqual(c.search("q", {}, 3).ids, ["P0001"])
-        self.assertEqual(len(c.calls), 2)
-
-    def test_bad_shape_raises(self):
-        t = FakeTransport([(200, {"data": {"results": "oops"}})])
-        with self.assertRaises(RezolveError):
-            RezolveClient(self.settings(), transport=t).search("q", {}, 3)
-
-    def test_backend_counts_every_external_call_and_falls_back(self):
-        tools = evaluate.Tools()
-        t = FakeTransport([(500, {}), (500, {})])
-        backend = RezolveBackend(tools, RezolveClient(self.settings(), transport=t))
-        res = backend.search("black running shoes", {"category": "running shoes", "colour": "black"}, 50)
-        self.assertEqual(res.backend, "local-fallback")
-        self.assertEqual(tools.searches, 2)       # 1 external (recorded) + 1 local fallback
-        self.assertTrue(res.products)
-
-    def test_backend_hydrates_ids(self):
-        tools = evaluate.Tools()
-        t = FakeTransport([(200, {"data": {"results": [{"id": "P0063", "score": 0.9}], "hasMore": False}})])
-        backend = RezolveBackend(tools, RezolveClient(self.settings(), transport=t))
-        res = backend.search("q", {}, 5)
-        self.assertEqual(res.products[0]["product_id"], "P0063")
-        self.assertEqual(res.products[0]["category"], "running shoes")
-        self.assertEqual(tools.searches, 1)
-        self.assertTrue(res.complete)
 
 
 if __name__ == "__main__":

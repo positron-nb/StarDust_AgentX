@@ -32,6 +32,22 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(prefix, full[:t])
 
 
+class VoiceDemoTests(unittest.TestCase):
+    def test_timeline_from_timed_words(self):
+        """The voice demo's ORBIT loop, fed timed words as speech-to-text would produce them."""
+        import sys
+        sys.path.insert(0, str(ROOT / "demo"))
+        from voice_demo import run
+        words = "black Pacevo running shoes size 9 under 4000 for my brother".split()
+        timed = [(w, 0.5 * i, 0.5 * i + 0.4) for i, w in enumerate(words)]
+        res = run(timed)
+        commits = [e["commit"] for e in res["timeline"] if e["commit"]]
+        self.assertEqual(commits, [res["final"]])
+        self.assertEqual(res["commit_word"], "for")
+        self.assertGreater(res["seconds_before_end"], 0)
+        self.assertEqual(res["searches"], 1)
+
+
 class OfficialBenchmarkTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

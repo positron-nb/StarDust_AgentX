@@ -1,0 +1,224 @@
+1
+00:00:00,250 --> 00:00:02,804
+ORBIT Commerce, by team StarDust.
+
+2
+00:00:02,824 --> 00:00:06,072
+A shopping agent that finds the right product before the shopper
+
+3
+00:00:06,092 --> 00:00:08,996
+finishes speaking, and never commits to the wrong one.
+
+4
+00:00:10,166 --> 00:00:12,004
+Guessing early is easy.
+
+5
+00:00:12,024 --> 00:00:14,536
+Knowing when a guess is safe is hard.
+
+6
+00:00:14,556 --> 00:00:18,554
+On the dev set, an agent that commits as soon as one product fits
+
+7
+00:00:18,574 --> 00:00:22,604
+makes 21 wrong commits, because shoppers correct themselves after
+
+8
+00:00:22,624 --> 00:00:24,680
+the product already looks certain.
+
+9
+00:00:24,700 --> 00:00:27,923
+And a wrong commit costs more than a correct answer earns.
+
+10
+00:00:29,093 --> 00:00:32,664
+ORBIT reads each word into a correction aware intent.
+
+11
+00:00:32,684 --> 00:00:36,270
+One early search fetches every product that could still match,
+
+12
+00:00:36,290 --> 00:00:39,070
+and later words narrow that pool locally.
+
+13
+00:00:39,090 --> 00:00:42,327
+A calibrated commit gate decides when the shopper has stopped
+
+14
+00:00:42,347 --> 00:00:43,689
+changing their mind,
+
+15
+00:00:43,709 --> 00:00:47,217
+and the full request is checked again before the answer is final.
+
+16
+00:00:48,387 --> 00:00:50,136
+This is the live dashboard.
+
+17
+00:00:50,156 --> 00:00:52,473
+Black, Pacevo, running shoes.
+
+18
+00:00:52,493 --> 00:00:55,036
+Now one search, counted by the official tools,
+
+19
+00:00:55,056 --> 00:00:57,513
+fetches the complete pool of four products.
+
+20
+00:00:58,683 --> 00:01:01,976
+Size nine leaves one candidate, with no new search.
+
+21
+00:01:01,996 --> 00:01:05,426
+The gate still waits. On our dev data, a product
+
+22
+00:01:05,446 --> 00:01:09,043
+that has only just become unique was wrong about one time in ten.
+
+23
+00:01:10,213 --> 00:01:12,864
+At the word for, the shopper is wrapping up.
+
+24
+00:01:12,884 --> 00:01:16,126
+That pattern was right 51 times out of 51,
+
+25
+00:01:16,146 --> 00:01:18,320
+so ORBIT commits two words early,
+
+26
+00:01:18,340 --> 00:01:20,982
+and the final check passes on every constraint.
+
+27
+00:01:22,152 --> 00:01:26,599
+Now a correction. Black Urbanyx hoodie, size M. No wait, grey.
+
+28
+00:01:26,619 --> 00:01:30,031
+The ledger records black to grey, the black pool is stale,
+
+29
+00:01:30,051 --> 00:01:32,218
+so it is dropped and a second search runs.
+
+30
+00:01:33,388 --> 00:01:35,517
+The budget makes the product unique.
+
+31
+00:01:35,537 --> 00:01:37,986
+The shopper has already corrected themselves,
+
+32
+00:01:38,006 --> 00:01:40,280
+so ORBIT commits three words early,
+
+33
+00:01:40,300 --> 00:01:41,987
+and the grey hoodie is verified.
+
+34
+00:01:43,157 --> 00:01:47,709
+Here the product is already unique at size XL, yet the gate waits.
+
+35
+00:01:47,729 --> 00:01:51,059
+Then the shopper says: sorry, I meant M size.
+
+36
+00:01:51,079 --> 00:01:53,052
+Committing at XL would have been wrong,
+
+37
+00:01:53,072 --> 00:01:55,940
+the mistake the naive agent made 21 times.
+
+38
+00:01:57,111 --> 00:01:59,313
+Hindi English requests work too.
+
+39
+00:01:59,333 --> 00:02:02,332
+Gulabi means pink, and the budget phrase means up
+
+40
+00:02:02,352 --> 00:02:04,356
+to three thousand five hundred rupees.
+
+41
+00:02:05,526 --> 00:02:09,688
+Hi, I want black Pacevo running shoes, size nine,
+
+42
+00:02:09,708 --> 00:02:12,590
+under four thousand, for my brother please.
+
+43
+00:02:13,760 --> 00:02:14,868
+That was speech.
+
+44
+00:02:14,888 --> 00:02:18,449
+Offline speech to text gives every word with its time,
+
+45
+00:02:18,469 --> 00:02:22,712
+and ORBIT committed the right product 0.78 seconds before the
+
+46
+00:02:22,732 --> 00:02:23,970
+shopper stopped speaking.
+
+47
+00:02:25,140 --> 00:02:26,635
+On the official evaluator,
+
+48
+00:02:26,656 --> 00:02:30,448
+ORBIT scores 45.6 against the baseline's 20,
+
+49
+00:02:30,468 --> 00:02:33,810
+with 100 percent accuracy, zero wrong commits,
+
+50
+00:02:33,830 --> 00:02:36,879
+and 1.07 searches per request.
+
+51
+00:02:36,899 --> 00:02:39,473
+Cross validation gives the same score,
+
+52
+00:02:39,493 --> 00:02:44,391
+and on 300 requests with unseen wording it scores 47.6,
+
+53
+00:02:44,412 --> 00:02:46,273
+again with zero wrong commits.
+
+54
+00:02:47,443 --> 00:02:52,307
+No paid API, no GPU, and a fraction of a millisecond per word.
+
+55
+00:02:52,327 --> 00:02:54,626
+ORBIT predicts early, searches once,
+
+56
+00:02:54,646 --> 00:02:56,331
+and commits only when it is safe.
+

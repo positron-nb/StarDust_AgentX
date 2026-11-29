@@ -76,6 +76,11 @@ th{font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
 .kv b{color:var(--muted);font-weight:500}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 24px}
+body.video textarea, body.video .row, body.video .chips, body.video footer{display:none}
+body.video main{padding:12px 16px;gap:12px}
+body.video .words{margin-top:0;font-size:19px;line-height:1.9}
+body.video .panel{padding:12px 13px 10px}
+body.video .ledger{max-height:none}
 </style>
 </head>
 <body>
@@ -148,9 +153,9 @@ const fmt = v => v === null || v === undefined ? '–' : v;
 async function api(path, body){ const r = await fetch(path, {method: body ? 'POST' : 'GET', headers:{'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined}); return r.json(); }
 
 async function init(){
+  if (window.__SNAPSHOT__) { renderSnapshot(window.__SNAPSHOT__); return; }
   info = await api('/api/info');
   $('backend').textContent = info.backend;
-  if (info.rezolve_live) $('backend').classList.add('live');
   $('examples').innerHTML = info.examples.map((e,i)=>`<span class="chip" data-i="${i}">${e.label}</span>`).join('');
   $('examples').onclick = ev => { const i = ev.target.dataset.i; if (i!==undefined){ $('text').value = info.examples[i].text; reset(); } };
   reset();
@@ -241,6 +246,9 @@ async function finish(){
   clearInterval(timer); timer=null; $('play').textContent='▶ Play'; $('step').disabled = true;
   if (!session) return;
   const f = await api('/api/finish', {session}); session = null;
+  renderFinal(f);
+}
+function renderFinal(f){
   f.new_searches.forEach(e=>$('events').insertAdjacentHTML('beforeend', `<div class="evt"><b>finish</b> ${e.reason} · <code>${JSON.stringify(e.filters)}</code> → ${e.n_results}</div>`));
   $('scount').textContent = `${f.searches} used in total`;
   const r = f.report || {}; const checks = r.checks || {};
@@ -248,6 +256,17 @@ async function finish(){
   const p = f.product;
   $('final').innerHTML = `<div class="final ${r.violations && r.violations.length?'bad':''}"><b>Final answer ${fmt(f.final)}</b>${p?` · ${p.title}, size ${p.size||'–'}, ₹${p.price}`:''}
     <div class="small" style="margin:4px 0 6px">${r.note||''}${f.committed?` · early commit ${f.committed} at word ${f.commit_word+1}`:' · no early commit'}</div><div class="kv">${rows}</div></div>`;
+}
+// Static snapshot (used to make video frames): the agent's real steps are embedded in the page.
+function renderSnapshot(S){
+  document.body.classList.add('video');
+  info = S.info; $('backend').textContent = S.info.backend;
+  $('text').value = S.text;
+  words = S.text.trim().split(/\s+/); pos = 0; steps = []; corrWords = new Set();
+  for (const st of S.steps){ pos++; steps.push(st); render(st); }
+  renderWords();
+  if (S.final) renderFinal(S.final);
+  document.title = 'READY';
 }
 $('play').onclick = ()=>{ if (timer){ clearInterval(timer); timer=null; $('play').textContent='▶ Play'; return; }
   if (!session) { reset().then(()=>$('play').click()); return; }

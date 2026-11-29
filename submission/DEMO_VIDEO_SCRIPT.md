@@ -1,60 +1,38 @@
-# 3-minute demo video script
+# 3-minute demo video
 
-Recording setup: the screen shows the ORBIT dashboard (`python demo/server.py`), plus a
-terminal for the benchmark. Narration is in quotes; [brackets] are on-screen actions. Use
-**Next word** for the narrated parts so the words appear in sync with speech.
+**File:** `video/ORBIT_demo_StarDust.mp4` (1920×1080, 30 fps, H.264 + AAC, 177.2 s, burned-in captions).
 
----
+The video is built from the project itself:
 
-### 0:00–0:25 · The problem
-[Title card: "Find the right product before the shopper finishes. Never the wrong one."]
-"Shopping assistants wait until you finish, then search. A good salesperson is already walking
-to the shelf halfway through 'black running shoes, size nine…', but doesn't hand you a box
-until you've finished. Shoppers correct themselves: 'medium… no, change that to large.' An
-assistant that commits too early shows the wrong product. The AgentX scorer charges a wrong
-commit more than a correct answer earns."
+- **Dashboard scenes** are screenshots of the real demo page (`demo/static/index.html`). The agent is run on the scene's request up to the shown word, so every panel is the agent's actual state.
+- **Cards** read their numbers from `reports/results.json`, `reports/calibration_cv.json`, `reports/ablation_results.json` and `video/voice_timeline.json`.
+- **Narration** is Kokoro-82M (voice `af_heart`), run offline. The shopper's spoken request uses a Windows system voice; that recording is transcribed by `demo/voice_demo.py`, and its real timeline is shown.
 
-### 0:25–0:55 · ORBIT
-[Architecture strip from the architecture note]
-"ORBIT, Online Retrieval with Belief-Informed Intent Tracking, does three things. It reads
-the request word by word into a correction-aware intent. It runs one early search on Rezolve
-Labs Semantic Product Search to fetch every product that could still match. And it commits
-only when a calibrated gate says the shopper is done changing their mind. We call that gate
-PCAG, the Prefix-Stable Candidate Agreement Gate."
+## Rebuild
 
-### 0:55–1:40 · Progressive prediction and early retrieval
-[Chip: Prompt example. Click Next word through to the end.]
-- "black": "Colour black, explicit, confidence 1. No search yet; one word isn't worth a search."
-- "Pacevo running shoes": "Category and brand. Now one search, counted by the official tools, returns the complete pool: four products."
-- "size nine": "Size 9 filters the pool locally, with no new search. One candidate left. But the gate still says WAIT: the pattern is 'fresh', with a lower bound of 0.86 against a threshold of 0.92. On our dev data, a product that has only just become unique turns out wrong one time in ten."
-- "under four thousand… for": "'for' is a wrap-up signal. Measured on dev: 51 out of 51 correct. COMMIT, two words before the end, and the final check passes on every constraint."
+```bash
+python video/make_shots.py                                  # dashboard screenshots (headless Edge/Chrome)
+HF_HUB_OFFLINE=1 <kokoro-env>/python video/tts_kokoro.py   # narration clips + word timings
+python demo/voice_demo.py video/audio/11_shopper.wav --json video/voice_timeline.json
+python video/build_frames.py                                # 1920x1080 frames
+cd video && python build_video.py audio wav ORBIT_demo_StarDust.mp4
+```
 
-### 1:40–2:10 · Correction and late constraint
-[Chip: Correction + stale pool. Next word.]
-"Black Urbanyx hoodie, size M: first search. 'No wait, grey.' The ledger records a correction,
-black to grey. The black pool is stale, so it's invalidated and a second search runs. Then the
-budget makes the product unique, and because the shopper has already corrected themselves,
-ORBIT commits."
-[Chip: End correction (gate waits). Play quickly.]
-"Here the product is unique at 'medium', and the gate waits. 'No, change that to large': this
-is the case that made a naive agent commit wrongly 21 times on dev."
+## Scenes
 
-### 2:10–2:40 · Confidence-gated commitment and Rezolve
-[Commit gate panel; then the header showing the backend; then the search events]
-"Every confidence shown is a measured frequency with a Wilson lower bound, so rare patterns
-can't sneak through. The threshold, 0.92, is the break-even point of the official score.
-Search runs on Rezolve Semantic Product Search over a knowledge base holding the catalogue.
-Its hasMore flag tells the gate when a candidate pool is complete, and every call is counted."
-*(If live credentials are available at recording time, show the green 'Rezolve (live)' badge and a search event with backend `rezolve`. Otherwise say plainly: "In this recording search runs on the official local backend; the Rezolve client is wired and switches on with our key.")*
-
-### 2:40–3:00 · Results and innovation
-[Terminal: `python evaluate.py --agent ../orbit_agent.py` output; then the results table]
-"On the official evaluator: score 45.6 against the baseline's 20, 100% accuracy, zero wrong
-commits, 1.07 searches per request, a fraction of a millisecond per word. Cross-validated: the
-same. On 300 unseen-wording requests: 47.6, zero wrong commits. ORBIT predicts early, searches
-once, and commits only when it's safe."
-
----
-
-**Do not claim** live Rezolve numbers unless `reports/rezolve_live_check.json` exists from a
-real run. **Do not show** dev numbers as hidden-set numbers.
+| time | picture | narration |
+|---|---|---|
+| 0:00.0–0:09.9 | Title card | ORBIT Commerce, by team StarDust. A shopping agent that finds the right product before the shopper finishes speaking, and never commits to the wrong one. |
+| 0:09.9–0:28.8 | Problem card: 21 wrong commits for the naive gate; scoring asymmetry | Guessing early is easy. Knowing when a guess is safe is hard. On the dev set, an agent that commits as soon as one product fits makes 21 wrong commits, because shoppers correct themselves after the product already looks certain. And a wrong commit costs more than a correct answer earns. |
+| 0:28.8–0:48.1 | Pipeline card | ORBIT reads each word into a correction aware intent. One early search fetches every product that could still match, and later words narrow that pool locally. A calibrated commit gate decides when the shopper has stopped changing their mind, and the full request is checked again before the answer is final. |
+| 0:48.1–0:58.4 | Live dashboard, real agent state: plain request | This is the live dashboard. Black, Pacevo, running shoes. Now one search, counted by the official tools, fetches the complete pool of four products. |
+| 0:58.4–1:10.0 | Live dashboard, real agent state: One candidate left, but the gate waits | Size nine leaves one candidate, with no new search. The gate still waits. On our dev data, a product that has only just become unique was wrong about one time in ten. |
+| 1:10.0–1:21.9 | Live dashboard, real agent state: Commit, then final verification | At the word for, the shopper is wrapping up. That pattern was right 51 times out of 51, so ORBIT commits two words early, and the final check passes on every constraint. |
+| 1:21.9–1:33.1 | Live dashboard, real agent state: Mid-request correction | Now a correction. Black Urbanyx hoodie, size M. No wait, grey. The ledger records black to grey, the black pool is stale, so it is dropped and a second search runs. |
+| 1:33.1–1:42.9 | Live dashboard, real agent state: Commit after the correction | The budget makes the product unique. The shopper has already corrected themselves, so ORBIT commits three words early, and the grey hoodie is verified. |
+| 1:42.9–1:56.9 | Live dashboard, real agent state: Unique, but the request may not be over | Here the product is already unique at size XL, yet the gate waits. Then the shopper says: sorry, I meant M size. Committing at XL would have been wrong, the mistake the naive agent made 21 times. |
+| 1:56.9–2:05.3 | Live dashboard, real agent state: Hindi-English request | Hindi English requests work too. Gulabi means pink, and the budget phrase means up to three thousand five hundred rupees. |
+| 2:05.3–2:13.5 | Voice demo: the shopper's recorded request plays | Hi, I want black Pacevo running shoes, size nine, under four thousand, for my brother please. |
+| 2:13.5–2:24.9 | Voice demo: timed words and the commit moment | That was speech. Offline speech to text gives every word with its time, and ORBIT committed the right product 0.78 seconds before the shopper stopped speaking. |
+| 2:24.9–2:47.2 | Results card: official evaluator, CV, unseen-wording holdout, ablation | On the official evaluator, ORBIT scores 45.6 against the baseline's 20, with 100 percent accuracy, zero wrong commits, and 1.07 searches per request. Cross validation gives the same score, and on 300 requests with unseen wording it scores 47.6, again with zero wrong commits. |
+| 2:47.2–2:57.2 | Closing card | No paid API, no GPU, and a fraction of a millisecond per word. ORBIT predicts early, searches once, and commits only when it is safe. |

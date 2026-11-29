@@ -1,7 +1,7 @@
 # ORBIT Commerce: benchmark report
 
-Generated 2026-11-23 19:10 · Python 3.12.10 · Windows-11-10.0.26200-SP0  
-All numbers below come from the **official, unmodified `starter_kit/evaluate.py`** (`run`, `summarise`, `score_one`). Backend: official local search (Rezolve live numbers are reported separately once credentials are available; see `reports/rezolve_live_check.json`).
+Generated 2026-11-29 20:40 · Python 3.12.10 · Windows-11-10.0.26200-SP0  
+All numbers below come from the **official, unmodified `starter_kit/evaluate.py`** (`run`, `summarise`, `score_one`). Search backend: the official local search, with every call counted.
 
 ## Headline (dev.jsonl, 300 requests)
 
@@ -15,7 +15,7 @@ All numbers below come from the **official, unmodified `starter_kit/evaluate.py`
 | words saved per request | 0 | 1.37 |
 | mean commit position (share of request) | – | 0.8734 |
 | searches / request | 1.533 | 1.067 (wasted 0.067) |
-| latency per word | – | 0.153 ms (p95 0.678 ms) |
+| latency per word | – | 0.142 ms (p95 0.631 ms) |
 
 **Caveat:** the PCAG calibration table is fit on dev, so the dev score is in-sample for the commit gate. The honest estimates are the 5-fold cross-validation below and the challenge sets, whose wording is not in dev.
 
@@ -105,7 +105,6 @@ Because challenge_b informed a fix, it is no longer a holdout; challenge_c was c
 | G | complete ORBIT (PCAG, calibrated Wilson lower bound >= 0.92) | 45.59 | 1.0 | 0 | 0.0953 | 1.067 |
 | G-noCorr | G without correction handling (last mention wins, no markers) | 44.8 | 1.0 | 0 | 0.0823 | 1.067 |
 | G-noHindi | G without Hindi-English normalisation | 44.49 | 0.98 | 0 | 0.0904 | 1.067 |
-| D | C with Rezolve Semantic Product Search backend | – | – | – | – | not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md) |
 
 ## Parameter sweeps (dev; one parameter at a time, others at default)
 
@@ -120,4 +119,3 @@ Because challenge_b informed a fix, it is no longer a holdout; challenge_c was c
 
 - The best possible earliness on dev is 16.3% of the request; ORBIT reaches about 60% of it. The rest would require committing before the shopper signals the request is complete, which on dev produced wrong commits (end-of-request corrections), so the gate deliberately waits.
 - The lexicon was written while reading dev; dev filter accuracy is therefore optimistic. Challenge-set results are the better guide to unseen wording.
-- Rezolve Semantic Product Search is integrated but has not been exercised live (no credentials at build time). All numbers here use the official local search.

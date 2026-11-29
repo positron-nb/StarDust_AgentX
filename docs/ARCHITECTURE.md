@@ -1,8 +1,8 @@
 # ORBIT architecture
 
 ORBIT is a small, deterministic, measurable pipeline. There is no LLM on the hot path: every
-word is processed in about 0.15 ms on a laptop CPU, and the only network dependency is the
-search backend. Each component maps to one module.
+word is processed in about 0.15 ms on a laptop CPU, and nothing needs a network connection.
+Each component maps to one module.
 
 ```
                  ┌──────────────────────── observe(word) ────────────────────────┐
@@ -11,10 +11,10 @@ search backend. Each component maps to one module.
          + tokenizer, numbers,      (what changed, why,   orchestrator            (hard filters, RRF)
            lexicon (Hindi too)       invalidations)        │ one pooled search      │
                                                            ▼                        ▼
-                                             E. Backend: Rezolve Semantic     G. Stability tracker
-                                                Product Search (counted via      decision/candidate_stability
-                                                record_search) or official            │
-                                                tools.search                          ▼
+                                             E. Backend: official             G. Stability tracker
+                                                tools.search (counted)           decision/candidate_stability
+                                                                                      │
+                                                                                      ▼
  C. Hypothesis engine (prediction/hypothesis_engine) ───────────────► H. PCAG commit policy
                                                                         decision/commit_policy
                                                                         + prediction/confidence_calibration
@@ -82,36 +82,21 @@ probability is hard-coded.
 
 On dev: 1.07 searches per request (wasted 0.07; 280 requests use exactly one search, 20 use two, mostly after a correction invalidated the pool). The first search fires on average 43% of the way through the request; its median pool is 10 products and it is complete in 98.7% of requests.
 
-## E. Rezolve Labs integration (`orbit/retrieval/rezolve_client.py`, `backends.py`, `scripts/`)
+## E. Search backend (`orbit/retrieval/backends.py`)
 
-* **Managed Knowledge Retrieval**: `scripts/rezolve_setup.py` creates a knowledge base, uploads
-  `catalogue.csv`, polls until the document is ready, and stores `REZOLVE_KB_ID`.
-* **Semantic Product Search**: `RezolveBackend.search` sends
-  `POST /product-discovery/search {knowledgeBaseId, query, filters, limit}`. Filters are mapped:
-  `max_price` → `price_lte`, and a plain value means equals. Each call is reported with
-  `tools.record_search(1)`, so the evaluator charges it like any search. `hasMore` tells the
-  orchestrator whether the pool is complete, which is the same contract the gate needs.
-  Result ids are the catalogue `product_id`s. If a result does not echo the catalogue columns,
-  attributes of the *returned* id are read from the local product file; this reads details of a
-  product already retrieved and never discovers products.
-* **Engineering**: secrets come from `.env` / environment only; 4 s timeout; bounded retries with
-  backoff on 429/5xx; response-shape validation; per-request cache; call log with latency and an
-  estimated credit count; automatic fallback to the official local search, which is also counted.
-* **Status**: the API shape comes from the organisers' starter-kit README (Rezolve edition)
-  and is configurable by environment variable. It has **not** been exercised live, because no
-  credentials were available. `scripts/rezolve_live_check.py` produces the live evidence once
-  a key exists.
-* **Why Semantic Product Search, not Conversational Product Finder.** PCAG needs a candidate
-  *set*, and knowing whether that set is complete, at the moment of decision. A finder that
-  returns a recommendation would hide the information the gate calibrates on. Semantic search
-  also covers unseen wording, the main weakness of a lexicon. The finder is the natural next
-  step for genuinely ambiguous requests (see the presentation Q&A).
+* Every search goes through the official `tools.search`, so the evaluator counts it.
+* The backend is one small interface: `search(query, filters, k)` returns the products and a
+  `complete` flag (fewer than `k` results means every match is in the pool). The gate relies on
+  that flag to know a candidate pool is complete.
+* Because the interface is that small, another search service (a semantic or vector search,
+  say) can be added without touching the orchestrator or the commit gate. The ranker already
+  fuses any extra source's ranks (`rank_<source>`).
 
 ## F. Hybrid ranking (`orbit/retrieval/hybrid_ranker.py`)
 
 Hard constraints (explicit category, colour, size, brand, budget, exclusions, and category
 hypotheses) remove candidates outright. Survivors are ordered by Reciprocal Rank Fusion of the
-Rezolve semantic rank, the local keyword rank, and a soft-evidence rank (agreement with
+official search's keyword rank (plus any other source's rank) and a soft-evidence rank (agreement with
 low-confidence slots and the request text). Ties go to the cheaper product, as in the official
 search.
 
@@ -179,3 +164,11 @@ generates unseen-wording stress sets.
 `python demo/server.py` serves a single page that streams a request word by word into a live
 `OrbitAgent`. It shows intent with evidence, the ledger, the counted searches, the candidates,
 the PCAG decision with its calibrated probability and threshold, and the final verification.
+
+## L. Voice demo (`demo/voice_demo.py`, stretch goal)
+
+A spoken request is transcribed offline by faster-whisper with word timestamps. The catalogue's
+fictional brand names go into the recogniser's prompt. Each word is passed to `OrbitAgent.observe`
+at the moment it was spoken, so the output shows how many seconds before the end of speech ORBIT
+committed. The agent itself is unchanged; speech-to-text is only a different source of words.
+

@@ -6,8 +6,7 @@ The page streams a request word by word into a real ``OrbitAgent``; every panel 
 agent's actual state: parsed intent, ledger, searches (counted by the official ``Tools``),
 candidates from the catalogue, the PCAG decision and the final verification.
 
-Backend: local official search by default; if REZOLVE_API_KEY and REZOLVE_KB_ID are set
-(.env), searches go to Rezolve Labs Semantic Product Search and the header says so.
+Search runs on the official local search; every search is counted by the official ``Tools``.
 """
 from __future__ import annotations
 
@@ -26,7 +25,6 @@ import evaluate  # noqa: E402  official Tools (search counting)
 
 from orbit.config import OrbitConfig  # noqa: E402
 from orbit.pipeline import OrbitAgent  # noqa: E402
-from orbit.retrieval.backends import RezolveBackend  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 SESSIONS: dict[str, tuple[OrbitAgent, object]] = {}
@@ -111,10 +109,8 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/info":
             tools = evaluate.Tools()
             agent = OrbitAgent(tools, keep_trace=True)
-            live = isinstance(agent.backend, RezolveBackend)
-            self._json({"backend": "Rezolve Labs Semantic Product Search (live)" if live else
-                        "Official local search (offline; Rezolve not configured)",
-                        "rezolve_live": live, "config": vars(agent.cfg),
+            self._json({"backend": "Official local search (counted by the evaluator's Tools)",
+                        "config": vars(agent.cfg),
                         "calibration": agent.policy.cal.table, "examples": EXAMPLES})
         else:
             self._json({"error": "not found"}, 404)
@@ -143,12 +139,10 @@ class Handler(BaseHTTPRequestHandler):
             final = agent.finish()
             rep = agent.report
             prod = agent.final_product()
-            usage = agent.backend.client.usage() if isinstance(agent.backend, RezolveBackend) else None
             self._json({"final": final, "product": product_view(prod) if prod else None,
                         "report": vars(rep) if rep else None, "searches": agent.orch.searches,
                         "new_searches": [vars(e) for e in agent.orch.events[ne:]],
-                        "commit_word": agent.commit_word, "committed": agent.committed["product_id"] if agent.committed else None,
-                        "rezolve_usage": usage})
+                        "commit_word": agent.commit_word, "committed": agent.committed["product_id"] if agent.committed else None})
         else:
             self._json({"error": "not found"}, 404)
 

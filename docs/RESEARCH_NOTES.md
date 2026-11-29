@@ -18,7 +18,7 @@ Ye et al., EMNLP 2025 Industry Track, pp. 383–398 · https://aclanthology.org/
   - structured memory (our slot schema and ledger);
   - "feature statistics over current candidates" (our hypothesis engine shows the distribution
     of unstated attributes over the candidates still possible);
-  - a symbolic hard-filter path beside the semantic path (local filters + Rezolve).
+  - a symbolic hard-filter path (exact catalogue filters) that makes candidate uniqueness checkable.
 * **Not adopted:** asking questions. AgentX is one-directional streaming text, so the agent can
   only wait. There is also no LLM per turn: latency and the per-word budget make it unnecessary
   for this catalogue.
@@ -75,8 +75,8 @@ Zhang et al., arXiv:2402.11202 (2024) · https://arxiv.org/abs/2402.11202
 * **Adopted:** reformulate the shopper's partial words into a *canonical query* built from the
   understood slots, e.g. "grey Urbanyx hoodies". That query goes to search instead of the raw
   disfluent text, and code-mixed Hindi is normalised to catalogue vocabulary.
-* **Not adopted:** learned reformulation from behaviour logs. We have no logs; Rezolve's semantic
-  search is the meaning-level layer.
+* **Not adopted:** learned reformulation from behaviour logs. We have no logs; synonyms and
+  Hindi terms are curated in the lexicon instead.
 * **For AgentX:** canonical queries make early searches stable across fillers ("um", "like") and
   across languages.
 
@@ -101,7 +101,7 @@ Galbraith, arXiv:2606.20113 (Jun 2026) · https://arxiv.org/abs/2606.20113
   - It defines the word at which a speculative retrieval query *stabilises* on the answer.
   - It bounds the latency that can be hidden, from tool latency and input cadence.
   - On CRAG, about 74% of queries are "streamable".
-* **Relation:** this is our "search early, refine locally" premise. A Rezolve call issued at the
+* **Relation:** this is our "search early, refine locally" premise. A search issued at the
   first informative prefix is hidden behind the rest of the typing. On dev the first
   search fires on average 43% of the way through the request, which is the AgentX analogue.
 
@@ -143,12 +143,21 @@ Shimizu et al., arXiv:2610.29216 (Oct 2026) · https://arxiv.org/abs/2610.29216
 | repo | what it is | adopted | not adopted |
 |---|---|---|---|
 | [ML-EDM/ML-EDM](https://github.com/ML-EDM/ML-EDM) | companion page for "Machine Learning based Early Decision Making": ten open challenges (non-myopia, revocable decisions, …) with links; no code or experiments | the *revocable decision* framing: AgentX allows re-commits but charges each wrong one, so we treat commits as irrevocable | the ml_edm library (time-series specific) |
-| [facebookresearch/faiss](https://github.com/facebookresearch/faiss) | dense vector similarity search | – | at about 1,000 products an in-memory pool plus Rezolve semantic search is enough; an ANN index added complexity with no measured benefit |
-| [qdrant/qdrant](https://github.com/qdrant/qdrant) | vector database with payload filtering | the idea of filtered vector search (filters + meaning in one call) is exactly Rezolve's `filters` + `query` | running our own vector DB |
+| [facebookresearch/faiss](https://github.com/facebookresearch/faiss) | dense vector similarity search | – | at about 1,000 products an in-memory candidate pool from the official search is enough; an ANN index would add complexity with no measured benefit |
+| [qdrant/qdrant](https://github.com/qdrant/qdrant) | vector database with payload filtering | the idea of filtered search (hard filters + ranking in one call), which the official search's `filters` + `query` already give | running our own vector DB |
 | [TikTokTechJam/ShoppingCopilot](https://github.com/TikTokTechJam/ShoppingCopilot) | multi-turn shopping agent: self-hosted LLM annotation, BM25 + embeddings, RRF + MMR; reports Hit@10 0.915 on its own evaluator | RRF to fuse retrieval sources; preference overrides across turns (our ledger) | a 27B model and about 4 s per turn: far outside a per-word budget |
 | [TechJam2026/techjam-conversational-search](https://github.com/TechJam2026/techjam-conversational-search) | competition kit: 50k-product catalogue, ≤10 turns, score = 0.5 Hit@10 + 0.3 MRR + 0.2 efficiency | a reminder to read the evaluator first and optimise its formula, not a proxy | its metrics (ranking, not commitment) do not apply to AgentX |
 | [vanesssalai/bbq_sauce_techjam](https://github.com/vanesssalai/bbq_sauce_techjam) | laptop-only agent: rule-based NLU (no LLM), BM25 + optional dense channel, RRF, cross-encoder rerank | the "rule-based NLU + hybrid retrieval, no hosted LLM" philosophy | a cross-encoder rerank: with hard filters the AgentX pool is usually unique, so there is nothing to rerank |
 
-Other AgentX teams' public repositories were consulted **only** for the shape of the Rezolve HTTP
-API. Those repositories reproduce the organisers' starter-kit README (Rezolve edition), and
-the authenticated reference was unavailable to us. No code or design was taken from them.
+An earlier version of ORBIT included a Rezolve Labs search client, written when the problem
+statement required a Rezolve capability. For it, other AgentX teams' public repositories were
+consulted only for the shape of the Rezolve HTTP API. The organisers have since dropped the
+Rezolve requirement, and that client has been removed. No code or design from those
+repositories is in ORBIT.
+
+## Speech-to-text for the voice demo
+
+* **faster-whisper** (SYSTRAN; a CTranslate2 reimplementation of OpenAI's Whisper) runs the
+  Whisper "base" model on CPU with word timestamps. We use it only in `demo/voice_demo.py`; the
+  agent and the benchmark do not depend on it.
+

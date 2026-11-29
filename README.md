@@ -30,7 +30,6 @@ the dev set"): [reports/dev_results.jsonl](reports/dev_results.jsonl).
 - The lexicon was written while reading dev, so dev filter accuracy is optimistic.
 - The challenge sets are synthetic and were written by the same team, so they test robustness but cannot stand in for the hidden set.
 - The PCAG calibration table is fit on dev. The cross-validated row is the out-of-sample estimate.
-- Rezolve Semantic Product Search is fully wired but **not yet verified live**, because no credentials were available at build time. All numbers above use the official local search.
 
 ## Quick start (Python ≥ 3.9, standard library only)
 
@@ -55,23 +54,19 @@ python -m orbit.evaluation.ablation
 python -m orbit.evaluation.benchmark_runner
 ```
 
-## Rezolve Labs
+## Voice demo (stretch goal: speech-to-text)
 
-| capability | how ORBIT uses it | status |
-|---|---|---|
-| **Managed Knowledge Retrieval** | `scripts/rezolve_setup.py` loads `catalogue.csv` into a knowledge base | code complete, not run live |
-| **Semantic Product Search** | the search backend for early searches and final verification (`orbit/retrieval/rezolve_client.py`, `backends.py`); each call is counted with `tools.record_search(1)`; `hasMore` tells the gate whether a pool is complete | code complete, not run live |
+```bash
+python demo/voice_demo.py request.wav     # or: --mic 6 to record 6 seconds
+```
 
-Set up with [docs/REZOLVE_SETUP.md](docs/REZOLVE_SETUP.md):
-
-1. Put your key in `.env`.
-2. Run `python scripts/rezolve_setup.py`.
-3. Run `python scripts/rezolve_live_check.py`.
-
-Step 3 writes `reports/rezolve_live_check.json`, which is the live evidence.
-
-If Rezolve is not configured, or a call fails, the agent uses the official local search, and those searches are counted as well.
-The offline unit tests use a fake transport and are **not** evidence of live integration.
+A spoken request is transcribed offline by faster-whisper (Whisper "base", CPU) with word
+timestamps. The catalogue's brand names are given to the recogniser as a prompt, because it
+cannot know fictional brands. Each recognised word is handed to ORBIT the moment it was
+spoken. The script prints when ORBIT committed, in seconds before the shopper stopped
+speaking. On two test recordings it committed 0.84 s and 1.12 s before the end, including one
+with a spoken correction ("size M, no wait, grey"), and both answers were correct. This needs
+`pip install faster-whisper` and the Whisper model; the agent itself still needs nothing.
 
 ## How it works
 
@@ -80,7 +75,7 @@ word ─► Incremental parser ─► Intent ledger ─► Search orchestrator �
         (lexicon, numbers,     (corrections,     (one early pooled       (hard filters,
          Hindi, pending)        late, negation)    search, local refine,   RRF fusion)
                                                    invalidation, budget)
-                                                          │ counted (local / Rezolve)
+                                                          │ counted (official search)
                                                           ▼
         observe() ◄── PCAG commit gate ◄── candidate stability + evidence pattern
         finish()  ◄── final verifier (every hard constraint re-checked on the full request)
@@ -104,15 +99,14 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · research basis: [docs/RESE
 | `orbit_agent.py` | entry point for `evaluate.py` (`Agent` class) |
 | `orbit/intent/` | tokenizer, spoken numbers, incremental parser, slot schema, intent ledger |
 | `orbit/prediction/` | multi-hypothesis view, calibration (binned + Wilson, Platt, isotonic, ECE) |
-| `orbit/retrieval/` | Rezolve client, search backends, search orchestrator, hybrid ranker |
+| `orbit/retrieval/` | search backend (official search), search orchestrator, hybrid ranker |
 | `orbit/decision/` | candidate stability, PCAG commit policy, final verifier |
 | `orbit/evaluation/` | calibration + CV, ablations, benchmark runner, challenge-set generator |
 | `orbit/models/pcag_calibration.json` | calibration table used at run time |
-| `demo/` | live dashboard (standard-library server + one HTML page) |
-| `scripts/` | Rezolve setup and live check |
-| `tests/` | 68 unit and end-to-end tests; `tests/data/` challenge sets |
+| `demo/` | live dashboard (standard-library server + one HTML page), voice demo |
+| `tests/` | 64 unit and end-to-end tests; `tests/data/` challenge sets |
 | `reports/` | benchmark report, results, ablations, CV, official per-request logs |
-| `submission/` | abstract, architecture note, demo-video script, presentation and Q&A prep |
+| `submission/` | abstract, architecture note, demo video and its script, presentation and Q&A prep |
 | `starter_kit/` | the official kit, unmodified |
 
 ## Configuration
@@ -122,7 +116,6 @@ variables, for example:
 
 - `ORBIT_COMMIT_THRESHOLD=0.95`
 - `ORBIT_MAX_SEARCHES_PER_REQUEST=2` (the tunable wasted-search limit)
-- `ORBIT_BACKEND=local|rezolve|auto`
 
 ## Rules compliance
 

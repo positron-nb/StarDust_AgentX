@@ -7,3 +7,11 @@ venv/
 *.egg-info/
 .DS_Store
 .claude/
+# video build intermediates (regenerate with the scripts in video/)
+video/seg/
+video/concat.mkv
+video/list.txt
+video/frames/
+video/shots/
+video/audio/*.wav
+!video/audio/11_shopper.wav

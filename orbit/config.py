@@ -60,9 +60,8 @@ class OrbitConfig:
     enable_fuzzy_brands: bool = True
 
     # ---- backend ----------------------------------------------------------------------
-    # "local" (official tools.search), "rezolve" (Rezolve Labs semantic product search,
-    # counted via tools.record_search), or "auto" (rezolve if configured, else local).
-    backend: str = "auto"
+    # Search backend: the official, counted tools.search ("local").
+    backend: str = "local"
 
     def with_overrides(self, **kw) -> "OrbitConfig":
         return replace(self, **kw)

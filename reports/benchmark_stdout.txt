@@ -1,0 +1,5 @@
+dev                          score  45.59  acc 1.000  wrong 0  early 0.095  searches 1.067
+challenge_a                  score  46.84  acc 1.000  wrong 0  early 0.118  searches 1.12
+challenge_b                  score  46.49  acc 1.000  wrong 0  early 0.112  searches 1.105
+challenge_c_final_holdout    score  47.61  acc 1.000  wrong 0  early 0.130  searches 1.09
+wrote reports/results.json and reports/benchmark_report.md

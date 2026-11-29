@@ -2,9 +2,10 @@
 
 Hard constraints (explicit category / colour / size / brand / budget / exclusions) remove
 candidates outright. Among the survivors, Reciprocal Rank Fusion (Cormack et al., 2009)
-combines the ranks produced by each retrieval source (Rezolve semantic rank, local keyword
-rank) with a soft-evidence rank (how well the product matches low-confidence slots and the
-request text). Product ids are always the catalogue's own ``product_id``.
+combines the ranks produced by each retrieval source (the official search's keyword rank,
+plus any other source a backend adds as ``rank_<source>``) with a soft-evidence rank (how
+well the product matches low-confidence slots and the request text). Product ids are always
+the catalogue's own ``product_id``.
 """
 from __future__ import annotations
 
@@ -67,10 +68,9 @@ def rank(products: list[dict], state: IntentState, request_text: str = "") -> li
     fused = []
     for i, p in enumerate(products):
         s = 1.0 / (RRF_K + rank_soft[i])
-        if p.get("rank_rezolve") is not None:
-            s += 1.0 / (RRF_K + p["rank_rezolve"])
-        if p.get("rank_local") is not None:
-            s += 1.0 / (RRF_K + p["rank_local"])
+        for key, r in p.items():
+            if key.startswith("rank_") and r is not None:
+                s += 1.0 / (RRF_K + r)
         fused.append((s, soft[i], i))
     fused.sort(key=lambda x: (-x[0], -x[1], x[2]))
     out = []

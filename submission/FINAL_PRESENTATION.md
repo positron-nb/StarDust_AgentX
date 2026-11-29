@@ -6,13 +6,13 @@
 |---|---|---|
 | 0:00–0:45 | **Title + one-line claim** | "ORBIT finds the product before the shopper finishes, and has never committed to a wrong one on any set we measured." |
 | 0:45–1:45 | **The real difficulty** | Guessing early is easy; knowing *when* is hard. Chart: naive "commit when unique" makes 21 wrong commits on dev, all from corrections *after* the product looked certain. Scoring asymmetry: +0.6 × earliness vs −1.0 per wrong commit, so break-even confidence is ≈ 0.92. |
-| 1:45–3:00 | **Architecture** (one diagram) | parser → ledger → one early search (Rezolve) → local refinement → PCAG → verifier. No LLM on the hot path; 0.15 ms/word. |
+| 1:45–3:00 | **Architecture** (one diagram) | parser → ledger → one early search → local refinement → PCAG → verifier. No LLM on the hot path; 0.15 ms/word. |
 | 3:00–4:30 | **PCAG, the core idea** | Separate *which product* (retrieval proves uniqueness) from *is the shopper done?* (evidence patterns). Show the pattern table with dev frequencies and Wilson bounds. Rare evidence cannot pass. The threshold is the score's break-even. |
 | 4:30–6:30 | **Live demo** (`docs/DEMO_SCRIPT.md`) | (1) prompt example; (2) correction + stale pool; (3) end correction: the gate waits; (4) one jury request typed live |
-| 6:30–7:30 | **Rezolve Labs** | Semantic Product Search as the search backend over a Managed Knowledge Retrieval KB; `hasMore` = pool completeness for the gate; every call counted. Show `reports/rezolve_live_check.json` if live; otherwise say it is code-complete and awaiting credentials. |
+| 6:30–7:30 | **Voice demo** (stretch goal) | Play a spoken request into `demo/voice_demo.py`: offline speech-to-text gives timed words, and ORBIT commits about a second before the shopper stops speaking. |
 | 7:30–8:45 | **Evidence** | Official evaluator: 45.6 vs 20.0, 100% accuracy, 0 wrong. 5-fold CV: same. Unseen-wording holdout: 47.6, 0 wrong. Ablation bars: B 39.2 → E 39.9 → naive 42.9 (21 wrong) → PCAG 45.6 (0 wrong). Risk-coverage table. |
-| 8:45–9:30 | **Feasibility and cost** | ≈1.07 Rezolve credits/request; one CPU core; standard-library Python; latency hidden because the search fires 43% into the request. |
-| 9:30–10:00 | **Limits + next** | 58% of best-possible earliness, by design; the lexicon is the weak point for unseen words, and Rezolve semantic search is the remedy; next: Conversational Product Finder for ambiguous categories, voice front end. |
+| 8:45–9:30 | **Feasibility and cost** | about 2 ms of CPU per request, 1.07 searches/request, no paid API, LLM or GPU; one core serves hundreds of requests per second. |
+| 9:30–10:00 | **Limits + next** | 58% of best-possible earliness, by design; the lexicon is the weak point for unseen words; next: a semantic search or small-model fallback for words the lexicon does not know, and a streaming microphone front end. |
 
 ## Technical walkthrough (code tour, if asked)
 
@@ -55,32 +55,29 @@ That's why we built synthetic sets with wording deliberately absent from dev:
   An unknown word after the last value blocks commits (the `+oov` pattern), and the final
   answer falls back to ranked search, so failures cost earliness or accuracy, not wrong commits.
 
-**Q: Where is the Rezolve integration, really?**
-- `orbit/retrieval/rezolve_client.py` (HTTP client with timeout, retries, validation, caching,
-  usage log), `backends.py` (`RezolveBackend`, counted with `tools.record_search`), and
-  `scripts/rezolve_setup.py` (knowledge-base creation and catalogue upload).
-- The API shape follows the organisers' starter-kit README.
-- If live credentials have arrived: show `reports/rezolve_live_check.json`. If not, say it
-  plainly. The offline numbers use the official local search, and the unit tests use a fake
-  transport that is not evidence of live use.
+**Q: The problem statement used to require Rezolve Labs. Where did it go?**
+The organisers removed that requirement. ORBIT searches only through the official, counted
+`tools.search`. The search backend is one small interface (`search(query, filters, k)` with a
+completeness flag), so another search service can be plugged in later without touching the
+commit gate.
 
-**Q: Why Semantic Product Search and not Conversational Product Finder?**
-The gate needs the *set* of candidates and whether it is complete (`hasMore`). A finder that
-returns a recommendation hides exactly the information PCAG calibrates on. Semantic search also
-covers words our lexicon doesn't know. The finder is our planned addition for requests that
-stay ambiguous at the end, as a second opinion before final verification.
-
-**Q: Latency with a network call?**
+**Q: Latency?**
 - The agent's own work is 0.15 ms per word, measured by the official evaluator.
-- The one Rezolve call fires on average 43% of the way through the request. Several more words
-  then arrive, so a few hundred ms of network latency is hidden behind typing or speech.
-- The 4 s timeout and local fallback bound the worst case.
+- The one search fires on average 43% of the way through the request. Several more words then
+  arrive, so even a slow remote search would be hidden behind typing or speech.
 
 **Q: Cost at scale?**
-- About 1.07 searches per request, 1,070 credits per thousand requests. Only 20 of 300 dev
-  requests needed a second search, after a correction.
-- No LLM tokens, no GPU, and one CPU core handles thousands of words per second.
-- The credit price was still to be confirmed by the organisers.
+- About 2 ms of CPU per request and 1.07 searches per request. Only 20 of 300 dev requests
+  needed a second search, after a correction.
+- No paid API, no LLM tokens, no GPU. One CPU core serves hundreds of requests per second.
+
+**Q: How does the voice demo work, and does it change the agent?**
+faster-whisper transcribes the recording offline with word timestamps; the catalogue's brand
+names go into its prompt because it cannot know fictional brands. Each word reaches the
+unchanged agent at the moment it was spoken. On two test recordings, one with a spoken
+correction, it committed the right product 0.84 s and 1.12 s before the shopper stopped
+speaking. Speech-to-text mistakes ("no weight" for "no wait") still parsed correctly here, but
+a misheard brand or number could cost accuracy; the commit gate still applies.
 
 **Q: What happens with a correction after you've committed?**
 The commit can't be taken back; the score counts it as wrong. That is why PCAG waits. The final
@@ -107,5 +104,5 @@ residual risk.
 **Q: Could an LLM do better?**
 On this catalogue the deterministic parser already reaches full filter accuracy on dev and the
 synthetic sets. An LLM per word would add latency and cost with nothing measurable to gain. The
-right place for a model is unknown wording, and Rezolve's semantic search covers that without
-adding per-word cost.
+right place for a model is unknown wording, as a fallback when the lexicon finds no category,
+so it would add cost only on the rare requests that need it.

@@ -14,8 +14,7 @@ Policy: *retrieve once, refine locally*.
   ``max_searches_per_request`` bounds early searching. The final verification search at
   ``finish()`` is always allowed because accuracy is worth far more than one search.
 
-Every search goes through the evaluator's counted tools (``tools.search`` or
-``tools.record_search`` for Rezolve).
+Every search goes through the evaluator's counted ``tools.search``.
 """
 from __future__ import annotations
 

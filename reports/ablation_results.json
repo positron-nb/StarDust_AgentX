@@ -370,11 +370,6 @@
             "score": 45.2
           }
         }
-      },
-      {
-        "variant": "D",
-        "description": "C with Rezolve Semantic Product Search backend",
-        "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
       }
     ],
     "challenge_a": [
@@ -747,11 +742,6 @@
             "score": 43.29
           }
         }
-      },
-      {
-        "variant": "D",
-        "description": "C with Rezolve Semantic Product Search backend",
-        "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
       }
     ],
     "challenge_b_holdout": [
@@ -1124,11 +1114,6 @@
             "score": 42.33
           }
         }
-      },
-      {
-        "variant": "D",
-        "description": "C with Rezolve Semantic Product Search backend",
-        "status": "not run offline: needs REZOLVE_API_KEY + REZOLVE_KB_ID (see docs/REZOLVE_SETUP.md)"
       }
     ]
   },

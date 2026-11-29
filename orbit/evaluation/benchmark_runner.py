@@ -105,8 +105,7 @@ def write_markdown(out: dict, path: Path) -> None:
     L.append("# ORBIT Commerce: benchmark report\n")
     L.append(f"Generated {out['generated']} · Python {out['environment']['python']} · {out['environment']['platform']}  ")
     L.append("All numbers below come from the **official, unmodified `starter_kit/evaluate.py`** (`run`, `summarise`, "
-             "`score_one`). Backend: official local search (Rezolve live numbers are reported separately once credentials "
-             "are available; see `reports/rezolve_live_check.json`).\n")
+             "`score_one`). Search backend: the official local search, with every call counted.\n")
     L.append("## Headline (dev.jsonl, 300 requests)\n")
     d = out["runs"]["dev"]
     o, b = d["orbit"], d["baseline"]
@@ -182,8 +181,6 @@ def write_markdown(out: dict, path: Path) -> None:
              "wrong commits (end-of-request corrections), so the gate deliberately waits.")
     L.append("- The lexicon was written while reading dev; dev filter accuracy is therefore optimistic. Challenge-set "
              "results are the better guide to unseen wording.")
-    L.append("- Rezolve Semantic Product Search is integrated but has not been exercised live (no credentials at "
-             "build time). All numbers here use the official local search.")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

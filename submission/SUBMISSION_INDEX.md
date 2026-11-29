@@ -13,12 +13,11 @@
 | deliverable | where |
 |---|---|
 | Abstract (max 500 words) | [01 Abstract](https://docs.google.com/document/d/1qNOq80rzLVRnmAnLM2pgLs_TM9phPh7CP2Fjb96Do3w/edit) |
-| Architecture note, including the Rezolve Labs capabilities used | [02 Architecture Note](https://docs.google.com/document/d/1njxZkhDRRV6fLbhiKPpOFSCOenNHJBXWK0LYBmemeJg/edit) |
-| List of Rezolve Labs capabilities used | [03 Rezolve Labs Capabilities Used](https://docs.google.com/document/d/1DMVqM3DAt6t1zlCN1hzZgweWiHdAgpntMDAwqOeDEl0/edit) |
+| Architecture note (1 page) | [02 Architecture Note](https://docs.google.com/document/d/1njxZkhDRRV6fLbhiKPpOFSCOenNHJBXWK0LYBmemeJg/edit) |
+| 3-minute demo video | [03 Demo Video](https://drive.google.com/file/d/1Lg8sy4ItwWOE5YyFH2WoBKC09ntUCh-2/view) |
 | Outputs on the public dev set | [04 Dev Set Outputs](https://drive.google.com/drive/folders/1Zs9oyVPjqmxA3JvkQHphbwdeZEt5pfL-) (official per-request log, evaluator output, benchmark report, results.json) |
 | Source code | [05 ORBIT Commerce source code.zip](https://drive.google.com/file/d/1CE6zJeMr7aMUDSQ3JF4KWo9RYTTdQ1tc/view) |
 | Code repository link | [github.com/positron-nb/StarDust_AgentX](https://github.com/positron-nb/StarDust_AgentX) |
-| 3-minute demo video | to be added |
 
 ## Results on the public dev set
 
@@ -49,9 +48,9 @@ python evaluate.py --agent ../orbit_agent.py --log ../reports/dev_results.jsonl
 The file `dev_results.jsonl` in "04 Dev Set Outputs" is the per-request log written by that
 command, and `official_evaluate_dev_stdout.txt` is its printed summary.
 
-## Rezolve Labs status
+## Search, models and stretch goals
 
-ORBIT uses Rezolve Labs Semantic Product Search, over a Managed Knowledge Retrieval knowledge
-base holding the catalogue, as its search backend. The integration is code-complete. It has not
-yet been verified against the live service, because the team's Rezolve Labs credentials were
-not available when this folder was prepared. All results above use the official local search.
+ORBIT needs no paid API, LLM or GPU. Every search goes through the official, counted
+`tools.search`. Stretch goals delivered: Hindi-English code-mixed requests, a tunable limit on
+wasted searches (`max_searches_per_request`), and a voice demo that uses offline speech-to-text
+(faster-whisper) to stream a spoken request into ORBIT word by word (`demo/voice_demo.py`).
