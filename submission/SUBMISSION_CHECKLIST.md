@@ -15,7 +15,7 @@ the public dev set, all in one Google Drive folder.
 | Stretch: voice demo with speech-to-text | ✅ | `demo/voice_demo.py` (faster-whisper, offline); sample recordings in `demo/samples/` |
 | Stretch: tunable limit on wasted searches | ✅ | `max_searches_per_request` (`ORBIT_MAX_SEARCHES_PER_REQUEST`), sweep in the ablation report |
 | Official public benchmark executed | ✅ | `reports/official_evaluate_dev_stdout.txt`, `reports/dev_results.jsonl` |
-| Automated tests pass | ✅ | 64/64 (`python -m unittest discover -s tests`) |
+| Automated tests pass | ✅ | 67/67 (`python -m unittest discover -s tests`) |
 | Abstract ≤ 500 words | ✅ | `submission/ABSTRACT.md` |
 | 1-page architecture note | ✅ | `submission/ARCHITECTURE_NOTE.md` |
 | 3-minute demo video | ✅ | `video/ORBIT_demo_StarDust.mp4` (2:57); scene list in `submission/DEMO_VIDEO_SCRIPT.md` |

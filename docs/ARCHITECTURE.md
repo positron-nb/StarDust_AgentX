@@ -149,8 +149,10 @@ every observation.
 
 At `finish()` the full request is parsed. The committed product is re-checked against every
 hard constraint, and if it fails, the best verified candidate is returned instead. Accuracy
-never depends on the commit being right. If nothing satisfies all constraints, constraints are
-relaxed from least to most certain.
+never depends on the commit being right. If nothing satisfies all constraints, the budget is
+relaxed first, then size, brand and colour, with the category last; an explicit exclusion
+("not Pacevo") is never relaxed. A request that names no product attribute at all gets no
+search and no answer, rather than an arbitrary product.
 
 ## J. Benchmarking (`orbit/evaluation/`)
 

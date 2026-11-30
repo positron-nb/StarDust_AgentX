@@ -7,7 +7,7 @@ variables named ``ORBIT_<FIELD>`` (upper case), e.g. ``ORBIT_MAX_SEARCHES_PER_RE
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field, fields, replace
+from dataclasses import dataclass, fields, replace
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

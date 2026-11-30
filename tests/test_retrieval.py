@@ -1,10 +1,10 @@
 """Search orchestration and ranking."""
 import unittest
 
-from helpers import evaluate, parse, run_agent
+from helpers import evaluate, parse
 from orbit.config import OrbitConfig
 from orbit.retrieval.backends import LocalBackend
-from orbit.retrieval.hybrid_ranker import filter_candidates, rank, violations
+from orbit.retrieval.hybrid_ranker import rank, violations
 from orbit.retrieval.search_orchestrator import SearchOrchestrator
 
 
@@ -50,6 +50,26 @@ class OrchestratorTests(unittest.TestCase):
         self.orch._run(state, words, {"category": "running shoes"}, 10, "t")
         self.assertEqual(self.tools.searches, 1)
         self.assertTrue(self.orch.events[-1].cache_hit)
+
+    def test_relaxation_drops_budget_before_category(self):
+        # the catalogue has no black size-9 running shoe under 1500; keep the category, relax the budget
+        state = parse("kaala jogging shoes nau number pandrah sau se kam")
+        ranked, rep = self.orch.final(state, "kaala jogging shoes nau number pandrah sau se kam".split())
+        self.assertEqual(ranked[0]["category"], "running shoes")
+        self.assertEqual(rep["relaxed"][0], "max_price")
+
+    def test_relaxation_never_breaks_an_exclusion(self):
+        # the only black size-9 running shoe is a Pacevo; "not Pacevo" must still hold
+        text = "black running shoes size 9 but not Pacevo under 6000 please"
+        ranked, _ = self.orch.final(parse(text), text.split())
+        self.assertTrue(ranked)
+        self.assertNotEqual(ranked[0]["brand"], "Pacevo")
+
+    def test_no_attribute_no_search(self):
+        for text in ("hello", "I want something nice for my mom", "no wait"):
+            ranked, rep = self.orch.final(parse(text), text.split())
+            self.assertEqual(ranked, [])
+        self.assertEqual(self.tools.searches, 0)
 
     def test_final_relaxation_finds_something(self):
         state = parse("purple Pacevo running shoes")   # 'purple' is not a catalogue colour

@@ -26,7 +26,7 @@ from ..lexicon import (
     CLOSING_WORDS, DISFLUENCIES, LETTER_SIZES, NEUTRAL, Lexicon, load_lexicon,
 )
 from .numbers import ALL_NUMBER_WORDS, match_number
-from .slot_schema import SLOTS, IntentState, SlotChange, SlotValue
+from .slot_schema import IntentState, SlotChange, SlotValue
 from .tokenizer import Token, tokenize
 
 VALUE_KINDS = {"category", "colour", "brand", "size", "category_ambiguous"}

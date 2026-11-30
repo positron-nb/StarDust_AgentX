@@ -45,8 +45,8 @@ Flow per word: Parser → Ledger → Orchestrator (one counted search, then loca
    | fresh | 183/204 | 0.857 | no |
 
 7. **Final verification.** The full request is re-parsed. The committed product is re-checked
-   against every constraint and replaced by the best verified candidate if it fails, with
-   least-certain constraints relaxed only if nothing fits.
+   against every constraint and replaced by the best verified candidate if it fails. If
+   nothing fits, the budget is relaxed first and the category last; exclusions never are.
 
 **Results.** Official evaluator on dev: score 45.6 against the baseline's 20.0, accuracy 100%
 against 52.7%, 0 wrong commits, and earliness of 9.5% of the request (best possible 16.3%).

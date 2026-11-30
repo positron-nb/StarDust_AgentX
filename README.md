@@ -18,7 +18,7 @@ the shopper's requirements are final. The gate is the *Prefix-Stable Candidate A
 |---|---|---|---|---|---|---|---|
 | dev.jsonl | 300 | 20.0 | **45.6** | 1.000 | **0** | 9.5% (best possible 16.3%) | 1.07 |
 | dev, 5-fold CV (out-of-sample gate) | 300 | 20.0 | **45.6** | 1.000 | **0** | 9.5% | 1.07 |
-| challenge C (synthetic final holdout, unseen wording, run once) | 300 | 12.9 | **47.6** | 1.000 | **0** | 13.0% | 1.09 |
+| challenge C (synthetic holdout, unseen wording, created after tuning and never used for fixes) | 300 | 12.9 | **47.6** | 1.000 | **0** | 13.0% | 1.09 |
 
 Latency is 0.15 ms per word on a laptop CPU, with no LLM call on the hot path.
 Full details: [reports/benchmark_report.md](reports/benchmark_report.md) · machine-readable:
@@ -40,7 +40,7 @@ python evaluate.py --agent ../orbit_agent.py --log ../reports/dev_results.jsonl
 cd ..
 
 # watch it think, word by word
-python -m orbit.trace "black running shoes no wait white size 9 under 2000 please"
+python -m orbit.trace "black running shoes no wait white size 9 under 2500 for my brother"
 
 # live demo dashboard (no installs) -> http://localhost:8765
 python demo/server.py
@@ -104,7 +104,7 @@ More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · research basis: [docs/RESE
 | `orbit/evaluation/` | calibration + CV, ablations, benchmark runner, challenge-set generator |
 | `orbit/models/pcag_calibration.json` | calibration table used at run time |
 | `demo/` | live dashboard (standard-library server + one HTML page), voice demo |
-| `tests/` | 64 unit and end-to-end tests; `tests/data/` challenge sets |
+| `tests/` | 67 unit and end-to-end tests; `tests/data/` challenge sets |
 | `reports/` | benchmark report, results, ablations, CV, official per-request logs |
 | `submission/` | abstract, architecture note, demo video and its script, presentation and Q&A prep |
 | `starter_kit/` | the official kit, unmodified |

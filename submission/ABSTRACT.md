@@ -47,7 +47,7 @@ committed the right product 0.8–1.1 seconds before the shopper stopped speakin
 | searches per request | 1.53 | 1.07 |
 
 Five-fold cross-validation of the gate also gives 45.6 with zero wrong commits. On 300 synthetic
-requests with unseen wording, generated after tuning and run once, ORBIT scores 47.6 (100%
+requests with unseen wording, generated after tuning and never used for fixes, ORBIT scores 47.6 (100%
 accuracy, zero wrong commits). Earliness reaches 58% of the best possible; the rest needs
 commits before the shopper signals completion, which our data shows is unsafe.
 
@@ -59,5 +59,5 @@ takes about 2 ms of CPU (0.15 ms per word), so one core serves hundreds of reque
 The search cost is about 1.07 searches per request, and serving cost is essentially that of
 one small server.
 
-**Build summary.** About 3,500 lines of Python, 64 tests, a live dashboard, a voice demo, and a
+**Build summary.** About 3,500 lines of Python, 67 tests, a live dashboard, a voice demo, and a
 reproducible benchmark that drives the unmodified official evaluator.

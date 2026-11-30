@@ -52,7 +52,8 @@ class FinalVerifier:
                                       src.get("relaxed", []), note)
         if not ranked:
             return VerificationReport(None, committed["product_id"] if committed else None, False,
-                                      note="no product satisfies the request")
+                                      source=src.get("source"),
+                                      note=src.get("source") or "no product satisfies the request")
         best = ranked[0]
         v = violations(best, state, self.min_conf)
         note = "best verified candidate" if not v else "closest candidate after relaxing constraints"

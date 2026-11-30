@@ -20,10 +20,10 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ..config import OrbitConfig
-from ..intent.slot_schema import FILTER_SLOTS, SLOTS, IntentState
+from ..intent.slot_schema import IntentState
 from .backends import SearchResult
 from .hybrid_ranker import filter_candidates, rank
 
@@ -164,29 +164,33 @@ class SearchOrchestrator:
         cfg = self.cfg
         text = " ".join(words)
         report = {"source": None, "relaxed": []}
+        if not state.known_slots() and not state.category_hypotheses and not any(state.exclusions.values()):
+            report["source"] = "the request names no product attribute"
+            return [], report               # a search would only return an arbitrary product
         if self.pool is not None and self.covers(self.pool, state) and self.pool.complete:
             cands = filter_candidates(self.pool.products, state, cfg.filter_min_confidence)
             report["source"] = "early pool (no new search)"
             if cands:
                 return rank(cands, state, text), report
+        # without a single category the search runs on the other filters; category hypotheses
+        # ("shoes" -> running shoes or sneakers) are applied locally by filter_candidates
         filters = state.filters(cfg.filter_min_confidence)
-        if "category" not in filters and state.category_hypotheses:
-            pass  # no single category: search without it, filter by hypotheses locally
         res = self._run(state, words, filters, 10, "final verification")
         cands = filter_candidates(res.products, state, cfg.filter_min_confidence)
         report["source"] = "final search"
         if cands:
             return rank(cands, state, text), report
-        # relaxation: drop the least certain constraints first
-        order = sorted((s for s in filters), key=lambda s: (state.slots[s].confidence if s in SLOTS else 1.0,
-                                                           ["max_price", "size", "brand", "colour", "category"].index(s)))
+        # Nothing satisfies every constraint: relax the budget first, then size, brand and colour;
+        # the category goes last. Explicit exclusions ("not Pacevo") are never relaxed.
+        order = [s for s in ("max_price", "size", "brand", "colour", "category") if s in filters]
         relaxed = dict(filters)
+        fallback = None
         for s in order[:3]:                     # at most 3 relaxation searches
             relaxed.pop(s, None)
             report["relaxed"].append(s)
             res = self._run(state, words, relaxed, 10, f"relaxed without {s}")
-            if res.products:
-                # explicit exclusions ("not Pacevo") stay hard even when relaxing
-                kept = [p for p in res.products if not any(p.get(k) in v for k, v in state.exclusions.items() if v)]
-                return rank(kept or res.products, state, text), report
-        return [], report
+            kept = [p for p in res.products if not any(p.get(k) in v for k, v in state.exclusions.items() if v)]
+            if kept:
+                return rank(kept, state, text), report
+            fallback = fallback or res.products
+        return (rank(fallback, state, text) if fallback else []), report
