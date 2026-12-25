@@ -13,5 +13,3 @@ video/concat.mkv
 video/list.txt
 video/frames/
 video/shots/
-video/audio/*.wav
-!video/audio/11_shopper.wav
